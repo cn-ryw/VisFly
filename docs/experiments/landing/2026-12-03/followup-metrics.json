@@ -1,0 +1,606 @@
+{
+  "training_collection_steps_per_ablation": 67441,
+  "corrective_optimizer_updates": 2112,
+  "holdout_seeds_inclusive": [
+    40000,
+    40099
+  ],
+  "nominal_ablation": {
+    "expert": [
+      {
+        "seed": 0,
+        "settled": 1,
+        "episodes": 100,
+        "outside_settled": 0,
+        "outside_episodes": 69,
+        "outcomes": {
+          "hard_impact": 43,
+          "outside_pad": 11,
+          "timeout": 45,
+          "settled": 1
+        },
+        "median_contact_speed_m_s": 0.3858864552074078,
+        "p90_contact_speed_m_s": 0.5330229564467573,
+        "checkpoint_sha256": "297292e45ce2691af85f7952f0309ec0ae5f4f11f607c420cb8c46e57e19cbe9"
+      },
+      {
+        "seed": 1,
+        "settled": 0,
+        "episodes": 100,
+        "outside_settled": 0,
+        "outside_episodes": 69,
+        "outcomes": {
+          "body_strike": 3,
+          "outside_pad": 12,
+          "timeout": 81,
+          "hard_impact": 3,
+          "obstacle": 1
+        },
+        "median_contact_speed_m_s": 0.4783405498250849,
+        "p90_contact_speed_m_s": 6.859797664115303,
+        "checkpoint_sha256": "e6aef7cd606d4a47ad0a4033e44a4e1e97ea2b2926ffd807aaf2ce73d24f7efc"
+      },
+      {
+        "seed": 2,
+        "settled": 5,
+        "episodes": 100,
+        "outside_settled": 4,
+        "outside_episodes": 69,
+        "outcomes": {
+          "hard_impact": 67,
+          "timeout": 20,
+          "outside_pad": 8,
+          "settled": 5
+        },
+        "median_contact_speed_m_s": 0.4907136756627529,
+        "p90_contact_speed_m_s": 0.7224044626700773,
+        "checkpoint_sha256": "2edec6210de03c651fa83141d03aa1feb4017eb6e03ca3ec306d9833cb039ba1"
+      }
+    ],
+    "uniform": [
+      {
+        "seed": 0,
+        "settled": 65,
+        "episodes": 100,
+        "outside_settled": 34,
+        "outside_episodes": 69,
+        "outcomes": {
+          "timeout": 35,
+          "settled": 65
+        },
+        "median_contact_speed_m_s": 0.16480352356393035,
+        "p90_contact_speed_m_s": 0.1762595111270003,
+        "checkpoint_sha256": "676983627ff2f537ff4a5cf48376b7fcd1162613913bedb95d9056270727b19a"
+      },
+      {
+        "seed": 1,
+        "settled": 100,
+        "episodes": 100,
+        "outside_settled": 69,
+        "outside_episodes": 69,
+        "outcomes": {
+          "settled": 100
+        },
+        "median_contact_speed_m_s": 0.17733776170729565,
+        "p90_contact_speed_m_s": 0.1828733805208471,
+        "checkpoint_sha256": "1cc2b4bc12da417023f4de60c8d53879cad330cacd6c1c96b062dd0a5abf70f5"
+      },
+      {
+        "seed": 2,
+        "settled": 57,
+        "episodes": 100,
+        "outside_settled": 26,
+        "outside_episodes": 69,
+        "outcomes": {
+          "timeout": 43,
+          "settled": 57
+        },
+        "median_contact_speed_m_s": 0.14727611975854055,
+        "p90_contact_speed_m_s": 0.1507304017646813,
+        "checkpoint_sha256": "2acd7eb95c55e3d2f2230b32ade487fb4a39fb199426e043d877128ecd7492b3"
+      }
+    ],
+    "near-pad": [
+      {
+        "seed": 0,
+        "settled": 100,
+        "episodes": 100,
+        "outside_settled": 69,
+        "outside_episodes": 69,
+        "outcomes": {
+          "settled": 100
+        },
+        "median_contact_speed_m_s": 0.14732057332348325,
+        "p90_contact_speed_m_s": 0.1585465555167248,
+        "checkpoint_sha256": "53941ed982579e4fa9cbdf2aa37ec44edb883890319a377b4fa5308d4ad6e0dd"
+      },
+      {
+        "seed": 1,
+        "settled": 52,
+        "episodes": 100,
+        "outside_settled": 21,
+        "outside_episodes": 69,
+        "outcomes": {
+          "timeout": 48,
+          "settled": 52
+        },
+        "median_contact_speed_m_s": 0.1611833058407267,
+        "p90_contact_speed_m_s": 0.16320840357975985,
+        "checkpoint_sha256": "317cd1fd713e33553dfd737be5f59cf0ec8e030f5b16c97e72443b0f950bfe0d"
+      },
+      {
+        "seed": 2,
+        "settled": 62,
+        "episodes": 100,
+        "outside_settled": 31,
+        "outside_episodes": 69,
+        "outcomes": {
+          "settled": 62,
+          "timeout": 38
+        },
+        "median_contact_speed_m_s": 0.14421131927527533,
+        "p90_contact_speed_m_s": 0.14712005786942367,
+        "checkpoint_sha256": "4efbc3ad8f0b3b66c2739e606d20d7a76f020a5ac0bf9df4758af776ed775554"
+      }
+    ]
+  },
+  "same_backend_seed0_control": {
+    "settled": 89,
+    "episodes": 100,
+    "outside_settled": 59,
+    "outside_episodes": 69,
+    "outcomes": {
+      "settled": 89,
+      "timeout": 11
+    },
+    "median_contact_speed_m_s": 0.1493775520676136,
+    "p90_contact_speed_m_s": 0.15417425366520546,
+    "checkpoint_sha256": "118928fc952da2f0493e3b57305e734ed3883b6461b43ac2cbdf5e9a41e6340c"
+  },
+  "development_rounds": [
+    {
+      "seed": "0",
+      "round": "0",
+      "checkpoint": "round_00.zip",
+      "training_collection_steps": "30577",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": ""
+    },
+    {
+      "seed": "0",
+      "round": "1",
+      "checkpoint": "round_01.zip",
+      "training_collection_steps": "35185",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.99"
+    },
+    {
+      "seed": "0",
+      "round": "2",
+      "checkpoint": "round_02.zip",
+      "training_collection_steps": "39793",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.87"
+    },
+    {
+      "seed": "0",
+      "round": "3",
+      "checkpoint": "round_03.zip",
+      "training_collection_steps": "44401",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.75"
+    },
+    {
+      "seed": "0",
+      "round": "4",
+      "checkpoint": "round_04.zip",
+      "training_collection_steps": "49009",
+      "settled": "32",
+      "episodes": "100",
+      "outside_settled": "18",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.63"
+    },
+    {
+      "seed": "0",
+      "round": "5",
+      "checkpoint": "round_05.zip",
+      "training_collection_steps": "53617",
+      "settled": "24",
+      "episodes": "100",
+      "outside_settled": "15",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.62"
+    },
+    {
+      "seed": "0",
+      "round": "6",
+      "checkpoint": "round_06.zip",
+      "training_collection_steps": "58225",
+      "settled": "75",
+      "episodes": "100",
+      "outside_settled": "52",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.52"
+    },
+    {
+      "seed": "0",
+      "round": "7",
+      "checkpoint": "round_07.zip",
+      "training_collection_steps": "62833",
+      "settled": "73",
+      "episodes": "100",
+      "outside_settled": "50",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.5"
+    },
+    {
+      "seed": "0",
+      "round": "8",
+      "checkpoint": "round_08.zip",
+      "training_collection_steps": "67441",
+      "settled": "99",
+      "episodes": "100",
+      "outside_settled": "76",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.42"
+    },
+    {
+      "seed": "1",
+      "round": "0",
+      "checkpoint": "round_00.zip",
+      "training_collection_steps": "30577",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": ""
+    },
+    {
+      "seed": "1",
+      "round": "1",
+      "checkpoint": "round_01.zip",
+      "training_collection_steps": "35185",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "1.0"
+    },
+    {
+      "seed": "1",
+      "round": "2",
+      "checkpoint": "round_02.zip",
+      "training_collection_steps": "39793",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.99"
+    },
+    {
+      "seed": "1",
+      "round": "3",
+      "checkpoint": "round_03.zip",
+      "training_collection_steps": "44401",
+      "settled": "6",
+      "episodes": "100",
+      "outside_settled": "6",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.88"
+    },
+    {
+      "seed": "1",
+      "round": "4",
+      "checkpoint": "round_04.zip",
+      "training_collection_steps": "49009",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.76"
+    },
+    {
+      "seed": "1",
+      "round": "5",
+      "checkpoint": "round_05.zip",
+      "training_collection_steps": "53617",
+      "settled": "33",
+      "episodes": "100",
+      "outside_settled": "18",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.67"
+    },
+    {
+      "seed": "1",
+      "round": "6",
+      "checkpoint": "round_06.zip",
+      "training_collection_steps": "58225",
+      "settled": "40",
+      "episodes": "100",
+      "outside_settled": "17",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.61"
+    },
+    {
+      "seed": "1",
+      "round": "7",
+      "checkpoint": "round_07.zip",
+      "training_collection_steps": "62833",
+      "settled": "99",
+      "episodes": "100",
+      "outside_settled": "76",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.52"
+    },
+    {
+      "seed": "1",
+      "round": "8",
+      "checkpoint": "round_08.zip",
+      "training_collection_steps": "67441",
+      "settled": "46",
+      "episodes": "100",
+      "outside_settled": "23",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.52"
+    },
+    {
+      "seed": "2",
+      "round": "0",
+      "checkpoint": "round_00.zip",
+      "training_collection_steps": "30577",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": ""
+    },
+    {
+      "seed": "2",
+      "round": "1",
+      "checkpoint": "round_01.zip",
+      "training_collection_steps": "35185",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.98"
+    },
+    {
+      "seed": "2",
+      "round": "2",
+      "checkpoint": "round_02.zip",
+      "training_collection_steps": "39793",
+      "settled": "0",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.92"
+    },
+    {
+      "seed": "2",
+      "round": "3",
+      "checkpoint": "round_03.zip",
+      "training_collection_steps": "44401",
+      "settled": "12",
+      "episodes": "100",
+      "outside_settled": "8",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.88"
+    },
+    {
+      "seed": "2",
+      "round": "4",
+      "checkpoint": "round_04.zip",
+      "training_collection_steps": "49009",
+      "settled": "1",
+      "episodes": "100",
+      "outside_settled": "0",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.75"
+    },
+    {
+      "seed": "2",
+      "round": "5",
+      "checkpoint": "round_05.zip",
+      "training_collection_steps": "53617",
+      "settled": "7",
+      "episodes": "100",
+      "outside_settled": "5",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.67"
+    },
+    {
+      "seed": "2",
+      "round": "6",
+      "checkpoint": "round_06.zip",
+      "training_collection_steps": "58225",
+      "settled": "80",
+      "episodes": "100",
+      "outside_settled": "57",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.61"
+    },
+    {
+      "seed": "2",
+      "round": "7",
+      "checkpoint": "round_07.zip",
+      "training_collection_steps": "62833",
+      "settled": "65",
+      "episodes": "100",
+      "outside_settled": "42",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.58"
+    },
+    {
+      "seed": "2",
+      "round": "8",
+      "checkpoint": "round_08.zip",
+      "training_collection_steps": "67441",
+      "settled": "65",
+      "episodes": "100",
+      "outside_settled": "42",
+      "outside_episodes": "77",
+      "training_success_rate_last_100": "0.53"
+    }
+  ],
+  "development_selected_retest_seeds_inclusive": [
+    44000,
+    44099
+  ],
+  "development_selected_retest": [
+    {
+      "seed": 0,
+      "round": 8,
+      "development_settled": 99,
+      "settled": 100,
+      "episodes": 100,
+      "outside_settled": 71,
+      "outside_episodes": 71,
+      "outcomes": {
+        "settled": 100
+      },
+      "median_contact_speed_m_s": 0.1470999705808531,
+      "p90_contact_speed_m_s": 0.15815488533838137,
+      "checkpoint_sha256": "53941ed982579e4fa9cbdf2aa37ec44edb883890319a377b4fa5308d4ad6e0dd"
+    },
+    {
+      "seed": 1,
+      "round": 7,
+      "development_settled": 99,
+      "settled": 100,
+      "episodes": 100,
+      "outside_settled": 71,
+      "outside_episodes": 71,
+      "outcomes": {
+        "settled": 100
+      },
+      "median_contact_speed_m_s": 0.1544723337419906,
+      "p90_contact_speed_m_s": 0.1663329345199958,
+      "checkpoint_sha256": "f94a65006c0b4d6f945dcd26c57b497ca202911d127ffc1654419bc5d03f5d4f"
+    },
+    {
+      "seed": 2,
+      "round": 6,
+      "development_settled": 80,
+      "settled": 79,
+      "episodes": 100,
+      "outside_settled": 50,
+      "outside_episodes": 71,
+      "outcomes": {
+        "settled": 79,
+        "timeout": 21
+      },
+      "median_contact_speed_m_s": 0.16786971716442498,
+      "p90_contact_speed_m_s": 0.19823357295408653,
+      "checkpoint_sha256": "1b7aad0679bec505379ca81c379f18f187e3e07387f5bffcb2898520ffda56b7"
+    }
+  ],
+  "moved_pad_comparison": {
+    "nominal": {
+      "baseline": {
+        "settled": 100,
+        "episodes": 100,
+        "outside_settled": 80,
+        "outside_episodes": 80,
+        "outcomes": {
+          "settled": 100
+        },
+        "median_contact_speed_m_s": 0.14772348448655143,
+        "p90_contact_speed_m_s": 0.1583155407298652,
+        "checkpoint_sha256": "76a471a11ce9a37310058e8e88e084e08a7da2636adb76d844e7bcbf25ad8a27"
+      },
+      "moving_pad_training": {
+        "settled": 95,
+        "episodes": 100,
+        "outside_settled": 75,
+        "outside_episodes": 80,
+        "outcomes": {
+          "settled": 95,
+          "timeout": 5
+        },
+        "median_contact_speed_m_s": 0.17477089325444162,
+        "p90_contact_speed_m_s": 0.18419505298955655,
+        "checkpoint_sha256": "46638fb4f49e424367267fdfcf0b58c60e7e9b49f47ef1f3975404876826615b"
+      },
+      "reference_settled": null
+    },
+    "left": {
+      "baseline": {
+        "settled": 0,
+        "episodes": 100,
+        "outside_settled": 0,
+        "outside_episodes": 78,
+        "outcomes": {
+          "timeout": 100
+        },
+        "median_contact_speed_m_s": null,
+        "p90_contact_speed_m_s": null,
+        "checkpoint_sha256": "76a471a11ce9a37310058e8e88e084e08a7da2636adb76d844e7bcbf25ad8a27"
+      },
+      "moving_pad_training": {
+        "settled": 52,
+        "episodes": 100,
+        "outside_settled": 30,
+        "outside_episodes": 78,
+        "outcomes": {
+          "timeout": 48,
+          "settled": 52
+        },
+        "median_contact_speed_m_s": 0.15503380396218988,
+        "p90_contact_speed_m_s": 0.1674113069448196,
+        "checkpoint_sha256": "46638fb4f49e424367267fdfcf0b58c60e7e9b49f47ef1f3975404876826615b"
+      },
+      "reference_settled": 84
+    },
+    "right": {
+      "baseline": {
+        "settled": 0,
+        "episodes": 100,
+        "outside_settled": 0,
+        "outside_episodes": 79,
+        "outcomes": {
+          "timeout": 100
+        },
+        "median_contact_speed_m_s": null,
+        "p90_contact_speed_m_s": null,
+        "checkpoint_sha256": "76a471a11ce9a37310058e8e88e084e08a7da2636adb76d844e7bcbf25ad8a27"
+      },
+      "moving_pad_training": {
+        "settled": 72,
+        "episodes": 100,
+        "outside_settled": 53,
+        "outside_episodes": 79,
+        "outcomes": {
+          "timeout": 28,
+          "settled": 72
+        },
+        "median_contact_speed_m_s": 0.23221338025686508,
+        "p90_contact_speed_m_s": 0.24286626619484591,
+        "checkpoint_sha256": "46638fb4f49e424367267fdfcf0b58c60e7e9b49f47ef1f3975404876826615b"
+      },
+      "reference_settled": 90
+    }
+  },
+  "historical_ppo_seed2": {
+    "training_steps": 1007616,
+    "settled": 0,
+    "position_gate_reaches": 24,
+    "outside_episodes": 77,
+    "outside_position_gate_reaches": 5,
+    "minimum_thrust_share_last_10000": 0.9088,
+    "checkpoint_sha256": "6df4a263327b719b3f8b9de29b6dda6ff693f072a374eb794afa9438186465af"
+  }
+}

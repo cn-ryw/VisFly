@@ -1,0 +1,132 @@
+{
+  "runtime": {
+    "visfly_commit": "7b0a4534b57051fd9b00ab4e561496f9abaacab1",
+    "source": "paper-crossing-20261123/source",
+    "asset_revision": "134192bd343b618764e4497abb00e2dfd23a0b81",
+    "asset_manifest_sha256": "b1f307d01ca3cdee91fd9ee03d44968edf6c715d0602020d35604105a2a2dea6",
+    "verified_asset_files": 644,
+    "landing_scene": "paper-crossing-20261123/setup/frozen-runtime/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+    "landing_scene_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+    "renderer_commit": "3f89600c942a4dee1866a589acd6e59741952a9f",
+    "renderer_path": "paper-crossing-20261123/setup/frozen-runtime/renderer-lib/habitat_sim/_ext/habitat_sim_bindings.cpython-39-x86_64-linux-gnu.so",
+    "renderer_sha256": "2b43e49588093b7e481a6147df7fe487ada75a4065417a08229e8a6558ca1708",
+    "python": "3.9.18 (main, Sep 11 2023, 13:41:44) \n[GCC 11.2.0]",
+    "torch": "2.2.1",
+    "cuda": "12.1",
+    "numpy": "1.23.5"
+  },
+  "layouts": {
+    "apartment": {
+      "source": "paper-crossing-20261123/source/datasets/spy_datasets/configs/scenes/apt_0.scene_instance.json",
+      "source_sha256": "7935087e35b8c0fb23d3503749eaa8b5b766cf44dc21c20ce70b79a64e8651fe",
+      "marker_source_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+      "marker_lift_m": 0.0008,
+      "scene": "landing-relative-20261203/formal-protocol/layouts/apartment/datasets/spy_datasets/configs/apt_0_landing/apt_0_landing.scene_instance.json",
+      "scene_sha256": "07cbc622c85a27a6de0e03a943338dd68435b7fc1aaff09ff76d041527294a82",
+      "layout": "landing-relative-20261203/formal-protocol/layouts/apartment/layout.json",
+      "layout_sha256": "15a8e8947106ca819a21a98defa87ea1e92c9623ea76f54aeb2c2953066c8a62"
+    },
+    "left-30cm": {
+      "source": "paper-crossing-20261123/source/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "source_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+      "scene": "landing-relative-20261203/formal-protocol/layouts/left-30cm/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "scene_sha256": "94b030669bb7fa577c40c9295aff0ff17b11f7b93e2e33236c1b702de3078517",
+      "layout": "landing-relative-20261203/formal-protocol/layouts/left-30cm/layout.json",
+      "layout_sha256": "645926e1cd404ce19140f6ce0d24d53d0e592d1d5d34e987bff66f4dc34233d0"
+    },
+    "left-35cm": {
+      "source": "paper-crossing-20261123/source/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "source_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+      "scene": "landing-relative-20261203/formal-protocol/layouts/left-35cm/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "scene_sha256": "8594eef766dd3b548d91d3a9d28e20f3d5fd939d1b59ea15abab317302b365e7",
+      "layout": "landing-relative-20261203/formal-protocol/layouts/left-35cm/layout.json",
+      "layout_sha256": "42ce92f95810d967bf6fd07ddd0c5745ed19b266bf729cb3b1ced83992e3b98a"
+    },
+    "right-30cm": {
+      "source": "paper-crossing-20261123/source/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "source_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+      "scene": "landing-relative-20261203/formal-protocol/layouts/right-30cm/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "scene_sha256": "1f55fca6703c8642b221faf13f8cc2f92aa737baa238e3e0b90c2cba3b811d19",
+      "layout": "landing-relative-20261203/formal-protocol/layouts/right-30cm/layout.json",
+      "layout_sha256": "0ba2b340dff0f4275ea66ca07e1885035a86b32dec3900b50005d945a018cf36"
+    },
+    "right-35cm": {
+      "source": "paper-crossing-20261123/source/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "source_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+      "scene": "landing-relative-20261203/formal-protocol/layouts/right-35cm/datasets/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+      "scene_sha256": "eeb2780459106a9b8f82905f7f3df8da0c8186afe82e4a33b83c42d4477305a3",
+      "layout": "landing-relative-20261203/formal-protocol/layouts/right-35cm/layout.json",
+      "layout_sha256": "1d63300abbb7e1f7980d898003bcde6b7ab25b107249d2cfb13c6a5c23c7379c"
+    }
+  },
+  "frozen_checkpoints": [
+    0,
+    1007616,
+    2506752,
+    5001216,
+    10002432
+  ],
+  "development": {
+    "native": {
+      "seeds": [
+        51100,
+        51199
+      ]
+    },
+    "nominal": {
+      "seeds": [
+        51100,
+        51199
+      ]
+    },
+    "left-30cm": {
+      "seeds": [
+        51100,
+        51199
+      ]
+    },
+    "right-30cm": {
+      "seeds": [
+        51100,
+        51199
+      ]
+    }
+  },
+  "holdout": {
+    "native": {
+      "seeds": [
+        57000,
+        57499
+      ],
+      "min_lower_bound": 0.96
+    },
+    "nominal": {
+      "seeds": [
+        57000,
+        57499
+      ],
+      "min_lower_bound": 0.96
+    },
+    "left-35cm": {
+      "seeds": [
+        58000,
+        58199
+      ],
+      "min_rate": 0.9
+    },
+    "right-35cm": {
+      "seeds": [
+        58000,
+        58199
+      ],
+      "min_rate": 0.9
+    },
+    "apartment": {
+      "seeds": [
+        59000,
+        59199
+      ],
+      "min_rate": 0.9
+    }
+  }
+}

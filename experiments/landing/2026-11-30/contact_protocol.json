@@ -1,0 +1,23 @@
+{
+  "development_seeds_inclusive": [1000, 1099],
+  "holdout_seeds_inclusive": [20000, 20099],
+  "demo_seeds_inclusive": [3000, 3255],
+  "pilot_budget": 1000000,
+  "full_budget": 10000000,
+  "training_seed": 0,
+  "check_seed": 1,
+  "holdout_min_settled": 80,
+  "holdout_min_outside_rate": 0.8,
+  "impact_limit_m_s": 0.3,
+  "settle_seconds": 0.5,
+  "settle_speed_m_s": 0.1,
+  "settle_rate_rad_s": 0.2,
+  "settle_tilt_deg": 10,
+  "friction": 0.6,
+  "restitution": 0.0,
+  "demo_max_episodes": 128,
+  "demo_epochs": 10,
+  "demo_batch_size": 256,
+  "demo_lr": 0.0003,
+  "demo_policy_std": 0.12
+}

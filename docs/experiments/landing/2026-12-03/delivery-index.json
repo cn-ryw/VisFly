@@ -1,0 +1,82 @@
+{
+  "accepted": true,
+  "formal_steps": 10002432,
+  "validation_protocol_sha256": "44b47efac11219f9f6a9a759250a4f900509748ddcdcc5d4436d7046cfda8276",
+  "checkpoint": {
+    "steps": 10002432,
+    "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_10002432.pt",
+    "sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197"
+  },
+  "paper_figure_7": {
+    "steps": [
+      9000000,
+      10000000
+    ],
+    "estimated_rate": 0.9593640855548178,
+    "image_sha256": "2c89a20c13384bec5e2367501782b7d3c368749b1b372360f12fecd2277b8e22",
+    "digitized_csv_sha256": "dc225b444ca8487c4cb95d9a933435f36193323b6322dbc44bb98fac6bbbc092"
+  },
+  "replays": [
+    {
+      "seed": 57000,
+      "case": "nominal-success",
+      "video": "landing-relative-20261203/residual-formal/seed-0/figures/nominal-success-seed-57000.mp4",
+      "video_sha256": "150c6903af4caa74e08843f604fb0769eff2f321cdfc215ff9fceba2be2ff549",
+      "trace_sha256": "8077e668e23ec1d69f9309bc6f5b447d90b0af143d3d3fde2a5a8c2ee186f399",
+      "frames": 177,
+      "fps": 50,
+      "checkpoint_sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197",
+      "camera": "historical fixed near",
+      "camera_lookat_m": [
+        2.157364249229431,
+        -0.09109409363009036,
+        0.7363684773445129
+      ]
+    },
+    {
+      "seed": 59000,
+      "case": "apartment-failure",
+      "video": "landing-relative-20261203/residual-formal/seed-0/figures/apartment-failure-seed-59000.mp4",
+      "video_sha256": "e842c02a97e5d81c645c848f119783a5aa7ab5e40e5e67917dd884f0eccc681c",
+      "trace_sha256": "9ea296cb3076edcb1672c792f03cbeb5bfaa64a17f9110f4fba567015c860c2a",
+      "frames": 307,
+      "fps": 50,
+      "checkpoint_sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197",
+      "camera": "historical fixed near",
+      "camera_lookat_m": [
+        2.1689536571502686,
+        0.11994391679763794,
+        0.6776902675628662
+      ]
+    },
+    {
+      "seed": 59001,
+      "case": "apartment-success",
+      "video": "landing-relative-20261203/residual-formal/seed-0/figures/apartment-success-seed-59001.mp4",
+      "video_sha256": "316ef94a6af2bb2709f87ec073719e63d955214b70b73d4c281576b632dfb084",
+      "trace_sha256": "4b7f1053773e5199cbda6591c43e20a49ecbe9541a1b77e0a0854532a54fd61d",
+      "frames": 181,
+      "fps": 50,
+      "checkpoint_sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197",
+      "camera": "historical fixed near",
+      "camera_lookat_m": [
+        1.902367115020752,
+        -0.005963839706964791,
+        0.7747750878334045
+      ]
+    }
+  ],
+  "fixed_braking_comparison": "landing-relative-20261203/residual-formal/seed-0/evaluation/fixed-braking/holdout/10002432/summary.json",
+  "artifacts": {
+    "landing-relative-20261203/residual-formal/seed-0/final-report/summary.json": "cf575c74c8f96114088182b37ddb897d756d6a78a887247a8af057d06029415a",
+    "landing-relative-20261203/residual-formal/seed-0/final-report/paired-controls.csv": "78e9ae3988ee3375b05c9f4ace279f1a8a767852addd2e4f8e19c4a5d369e01b",
+    "landing-relative-20261203/residual-formal/seed-0/evaluation/fixed-braking/holdout/10002432/summary.json": "0e61a3a977d2d68f4e95a796f9d25807bbee81d0cb434a4f1a7bf2c9536fcd21",
+    "landing-relative-20261203/formal-protocol/validation-protocol.json": "44b47efac11219f9f6a9a759250a4f900509748ddcdcc5d4436d7046cfda8276",
+    "landing-relative-20261203/residual-formal/seed-0/evaluation/paired-learning-curves/training-success.png": "f7fdc256c620aa5878237d0fa7990c8328cf2febff224913cc9d64b72777ec43",
+    "landing-relative-20261203/residual-formal/seed-0/evaluation/paired-learning-curves/training-success.csv": "dfe67bdfb870aa0c92216ef7d9afc06e94204bb00ee1933857d09fa3915d1743",
+    "landing-relative-20261203/residual-formal/seed-0/evaluation/paired-learning-curves/fixed-start-success.png": "78d7fa624df12cf1c96533bb6f6a5ae0951be53209fd237d4de156724b6517b7",
+    "landing-relative-20261203/residual-formal/seed-0/evaluation/paired-learning-curves/fixed-start-success.csv": "fc8a89c609679e44f41e846b65c3814a54b59d2ba4209eb1ee45322d340abd55"
+  },
+  "report": "landing-relative-20261203/residual-formal/seed-0/final-report/FINAL.md",
+  "report_sha256": "586e4a837db55d6c2072615f2caa8903c18c050659b920bfbf98dc12a21b819e"
+}

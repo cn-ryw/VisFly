@@ -1,0 +1,918 @@
+{
+  "training": {
+    "training_seed": 0,
+    "verified_policy_interactions": 10002432,
+    "verified_blocks": 814,
+    "optimizer_updates": 52864,
+    "training_elapsed_s": 11953.771827981982,
+    "demonstration_interactions": 41472,
+    "reference_action_steps": 0,
+    "labeled_policy_steps": 2685553,
+    "applied_learned_correction_steps": 2685544,
+    "checkpoints": [
+      {
+        "steps": 0,
+        "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_00000000.pt",
+        "sha256": "1a314c3b33e4e589f12c5bacc63d29fdef4e1a567eac0d84f87eb352f749444f"
+      },
+      {
+        "steps": 1007616,
+        "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_01007616.pt",
+        "sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e"
+      },
+      {
+        "steps": 2506752,
+        "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_02506752.pt",
+        "sha256": "988fe3085ee9cf4fd135bf788c9a0fe5d9fbe55bccc8f146ccd680ed876719a0"
+      },
+      {
+        "steps": 5001216,
+        "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_05001216.pt",
+        "sha256": "2ba7341af24451a6ba25d85be3476df8826d84e782ee215f7a89df72038d84d7"
+      },
+      {
+        "steps": 10002432,
+        "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_10002432.pt",
+        "sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197"
+      }
+    ],
+    "training_outcomes": {
+      "settled": 62906
+    },
+    "p95_training_first_contact_speed_m_s": 0.18082892890833863,
+    "training_contact_window": {
+      "step_interval": [
+        9000000,
+        10000000
+      ],
+      "completed_episodes": 6314,
+      "settled": 6314
+    }
+  },
+  "development": {
+    "0": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9239,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12809,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17020464450818573,
+        "p95_first_contact_speed_m_s": 0.18165194594804066,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.761
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12819,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.1709214178078188,
+        "p95_first_contact_speed_m_s": 0.18558810163436304,
+        "median_settle_margin_s": 2.54,
+        "p95_settle_margin_s": 2.741
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12828,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17083751818743065,
+        "p95_first_contact_speed_m_s": 0.18393601912636862,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      }
+    },
+    "1007616": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9235,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12800,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17125433974246662,
+        "p95_first_contact_speed_m_s": 0.17964038417543565,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.741
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12818,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17141486431236516,
+        "p95_first_contact_speed_m_s": 0.18119913391661374,
+        "median_settle_margin_s": 2.55,
+        "p95_settle_margin_s": 2.7600000000000002
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12819,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.1716993217904022,
+        "p95_first_contact_speed_m_s": 0.18105259636718873,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      }
+    },
+    "2506752": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9234,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12793,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17184072218119503,
+        "p95_first_contact_speed_m_s": 0.18042325852637314,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.761
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12806,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17218469015359045,
+        "p95_first_contact_speed_m_s": 0.1816732693584633,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12811,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17234571233507262,
+        "p95_first_contact_speed_m_s": 0.18139171766150586,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      }
+    },
+    "5001216": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9236,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12802,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.1714428333275417,
+        "p95_first_contact_speed_m_s": 0.17935583400458463,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.741
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12822,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.1717235452765753,
+        "p95_first_contact_speed_m_s": 0.1810957109176776,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.741
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12819,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17189349008360938,
+        "p95_first_contact_speed_m_s": 0.18094509119871804,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      }
+    },
+    "10002432": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9233,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12792,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17177636918496947,
+        "p95_first_contact_speed_m_s": 0.1800112996009243,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.761
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12804,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17201237241665845,
+        "p95_first_contact_speed_m_s": 0.18131771026428564,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "passed": true,
+        "condition_config": {
+          "seeds": [
+            51100,
+            51199
+          ]
+        },
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12821,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17203865900182097,
+        "p95_first_contact_speed_m_s": 0.18126142799110356,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002
+      }
+    }
+  },
+  "holdout": {
+    "native": {
+      "episodes": 500,
+      "successes": 500,
+      "rate": 1.0,
+      "one_sided_95_percent_lower": 0.9940264484836504,
+      "seeds_inclusive": [
+        57000,
+        57499
+      ],
+      "passed": true,
+      "condition_config": {
+        "seeds": [
+          57000,
+          57499
+        ],
+        "min_lower_bound": 0.96
+      },
+      "outcomes": {
+        "success": 500
+      },
+      "evaluation_interactions": 45879,
+      "outside_starts": 372,
+      "outside_successes": 372,
+      "episodes_with_correction": 500,
+      "first_observation_valid": 500
+    },
+    "nominal": {
+      "episodes": 500,
+      "successes": 500,
+      "rate": 1.0,
+      "one_sided_95_percent_lower": 0.9940264484836504,
+      "seeds_inclusive": [
+        57000,
+        57499
+      ],
+      "passed": true,
+      "condition_config": {
+        "seeds": [
+          57000,
+          57499
+        ],
+        "min_lower_bound": 0.96
+      },
+      "outcomes": {
+        "settled": 500
+      },
+      "evaluation_interactions": 63678,
+      "outside_starts": 372,
+      "outside_successes": 372,
+      "episodes_with_correction": 500,
+      "first_observation_valid": 500,
+      "median_first_contact_speed_m_s": 0.17209773657290006,
+      "p95_first_contact_speed_m_s": 0.17991272623453022,
+      "median_settle_margin_s": 2.56,
+      "p95_settle_margin_s": 2.7600000000000002
+    },
+    "left-35cm": {
+      "episodes": 200,
+      "successes": 200,
+      "rate": 1.0,
+      "one_sided_95_percent_lower": 0.9851329607687279,
+      "seeds_inclusive": [
+        58000,
+        58199
+      ],
+      "passed": true,
+      "condition_config": {
+        "seeds": [
+          58000,
+          58199
+        ],
+        "min_rate": 0.9
+      },
+      "outcomes": {
+        "settled": 200
+      },
+      "evaluation_interactions": 25455,
+      "outside_starts": 161,
+      "outside_successes": 161,
+      "episodes_with_correction": 200,
+      "first_observation_valid": 200,
+      "median_first_contact_speed_m_s": 0.1741030028509772,
+      "p95_first_contact_speed_m_s": 0.1811339244827019,
+      "median_settle_margin_s": 2.56,
+      "p95_settle_margin_s": 2.7600000000000002
+    },
+    "right-35cm": {
+      "episodes": 200,
+      "successes": 200,
+      "rate": 1.0,
+      "one_sided_95_percent_lower": 0.9851329607687279,
+      "seeds_inclusive": [
+        58000,
+        58199
+      ],
+      "passed": true,
+      "condition_config": {
+        "seeds": [
+          58000,
+          58199
+        ],
+        "min_rate": 0.9
+      },
+      "outcomes": {
+        "settled": 200
+      },
+      "evaluation_interactions": 25414,
+      "outside_starts": 160,
+      "outside_successes": 160,
+      "episodes_with_correction": 200,
+      "first_observation_valid": 200,
+      "median_first_contact_speed_m_s": 0.17295233152445205,
+      "p95_first_contact_speed_m_s": 0.1811062332860669,
+      "median_settle_margin_s": 2.58,
+      "p95_settle_margin_s": 2.7600000000000002
+    },
+    "apartment": {
+      "episodes": 200,
+      "successes": 193,
+      "rate": 0.965,
+      "one_sided_95_percent_lower": 0.9352674778631515,
+      "seeds_inclusive": [
+        59000,
+        59199
+      ],
+      "passed": true,
+      "condition_config": {
+        "seeds": [
+          59000,
+          59199
+        ],
+        "min_rate": 0.9
+      },
+      "outcomes": {
+        "timeout": 6,
+        "settled": 193,
+        "obstacle": 1
+      },
+      "evaluation_interactions": 26166,
+      "outside_starts": 141,
+      "outside_successes": 134,
+      "episodes_with_correction": 193,
+      "first_observation_valid": 194,
+      "median_first_contact_speed_m_s": 0.17164021798654963,
+      "p95_first_contact_speed_m_s": 0.1797800542232746,
+      "median_settle_margin_s": 2.56,
+      "p95_settle_margin_s": 2.7600000000000002
+    }
+  },
+  "holdout_accepted": true,
+  "ppo_controls": {
+    "original": {
+      "native": {
+        "episodes": 500,
+        "successes": 128,
+        "rate": 0.256,
+        "one_sided_95_percent_lower": 0.22403118959949594,
+        "seeds_inclusive": [
+          57000,
+          57499
+        ],
+        "passed": false,
+        "condition_config": {
+          "seeds": [
+            57000,
+            57499
+          ],
+          "min_lower_bound": 0.96
+        },
+        "outcomes": {
+          "collision": 372,
+          "success": 128
+        },
+        "evaluation_interactions": 21708,
+        "outside_starts": 372,
+        "outside_successes": 0,
+        "policy_interactions": 10002432,
+        "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+        "success_rate_difference": 0.744,
+        "new_only": 372,
+        "control_only": 0,
+        "paired_bonferroni_exact_95_percent_interval": [
+          0.688800142126672,
+          0.7867833763298595
+        ]
+      },
+      "nominal": {
+        "episodes": 500,
+        "successes": 0,
+        "rate": 0.0,
+        "one_sided_95_percent_lower": 0.0,
+        "seeds_inclusive": [
+          57000,
+          57499
+        ],
+        "passed": false,
+        "condition_config": {
+          "seeds": [
+            57000,
+            57499
+          ],
+          "min_lower_bound": 0.96
+        },
+        "outcomes": {
+          "outside_pad": 413,
+          "hard_impact": 87
+        },
+        "evaluation_interactions": 21767,
+        "outside_starts": 372,
+        "outside_successes": 0,
+        "median_first_contact_speed_m_s": 4.699942933474216,
+        "p95_first_contact_speed_m_s": 5.019093151988344,
+        "policy_interactions": 10002432,
+        "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+        "success_rate_difference": 1.0,
+        "new_only": 500,
+        "control_only": 0,
+        "paired_bonferroni_exact_95_percent_interval": [
+          0.9825484781967784,
+          1.0
+        ]
+      }
+    },
+    "demonstration": {
+      "native": {
+        "episodes": 500,
+        "successes": 0,
+        "rate": 0.0,
+        "one_sided_95_percent_lower": 0.0,
+        "seeds_inclusive": [
+          57000,
+          57499
+        ],
+        "passed": false,
+        "condition_config": {
+          "seeds": [
+            57000,
+            57499
+          ],
+          "min_lower_bound": 0.96
+        },
+        "outcomes": {
+          "timeout": 500
+        },
+        "evaluation_interactions": 128000,
+        "outside_starts": 372,
+        "outside_successes": 0,
+        "policy_interactions": 10002432,
+        "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+        "success_rate_difference": 1.0,
+        "new_only": 500,
+        "control_only": 0,
+        "paired_bonferroni_exact_95_percent_interval": [
+          0.9825484781967784,
+          1.0
+        ]
+      },
+      "nominal": {
+        "episodes": 500,
+        "successes": 0,
+        "rate": 0.0,
+        "one_sided_95_percent_lower": 0.0,
+        "seeds_inclusive": [
+          57000,
+          57499
+        ],
+        "passed": false,
+        "condition_config": {
+          "seeds": [
+            57000,
+            57499
+          ],
+          "min_lower_bound": 0.96
+        },
+        "outcomes": {
+          "timeout": 500
+        },
+        "evaluation_interactions": 128000,
+        "outside_starts": 372,
+        "outside_successes": 0,
+        "policy_interactions": 10002432,
+        "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+        "success_rate_difference": 1.0,
+        "new_only": 500,
+        "control_only": 0,
+        "paired_bonferroni_exact_95_percent_interval": [
+          0.9825484781967784,
+          1.0
+        ]
+      }
+    }
+  },
+  "validation_protocol_sha256": "44b47efac11219f9f6a9a759250a4f900509748ddcdcc5d4436d7046cfda8276"
+}

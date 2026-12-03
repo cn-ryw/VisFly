@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无人机降落训练进度</title>
+<style>
+  :root { color-scheme: light; --ink:#162722; --muted:#4e655d; --line:#dce7e0; --green:#147359; --orange:#a75232 }
+  * { box-sizing:border-box }
+  body { margin:0; background:#f2f6f1; color:var(--ink); font:16px/1.6 "Noto Sans CJK SC","Microsoft Yahei",system-ui,sans-serif }
+  main { max-width:1080px; margin:auto; padding:48px 26px }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px }
+  h1,h2,p { margin:0 }
+  h1 { font-size:clamp(24px,4vw,36px); line-height:1.3; font-weight:750; letter-spacing:-.025em }
+  h2 { font-size:18px; margin-bottom:5px }
+  .status { border:1px solid #bad5c5; color:#125a43; background:#e9f4eb; padding:5px 12px; border-radius:999px; white-space:nowrap; font-size:14px }
+  .status[data-error="true"] { color:#873b29; background:#f9ede7; border-color:#e9c7b9 }
+  #experiment-view { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:15px }
+  #experiment-view[hidden] { display:none }
+  select { font:inherit; color:var(--ink); background:white; border:1px solid var(--line); border-radius:7px; padding:4px 8px }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px }
+  .card,.chart { background:white; border:1px solid var(--line); border-radius:14px; padding:18px 21px }
+  .value { font-size:29px; line-height:1.25; font-weight:720; margin:8px 0 9px; font-variant-numeric:tabular-nums }
+  .description { color:var(--muted); font-size:14px }
+  progress { display:block; width:100%; height:8px; accent-color:var(--green); margin:12px 0 8px }
+  section.chart { margin-top:14px; padding-top:18px }
+  .chart-header { display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:6px 22px }
+  .controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px; padding:3px 0 }
+  .controls label { color:var(--muted); font-size:14px; cursor:pointer }
+  .legend { display:inline-flex; align-items:center; gap:6px }
+  .legend::before { content:""; display:inline-block; width:18px; height:3px; background:var(--green); border-radius:2px }
+  canvas { display:block; width:100%; height:clamp(245px,32vw,340px); margin-top:9px }
+  footer { margin-top:12px; color:var(--muted); font-size:13px }
+  @media(max-width:700px) {
+    main { padding:22px 14px }
+    header { align-items:start }
+    .cards { grid-template-columns:1fr; gap:8px }
+    .card,.chart { padding:13px 15px }
+  }
+</style>
+<main>
+  <header>
+    <h1>无人机降落训练进度</h1>
+    <p class="status" id="status">读取中</p>
+  </header>
+  <div id="experiment-view" hidden>
+    <label id="view-label" for="view">查看实验组</label>
+    <select id="view"><option value="original">原版曲线</option><option value="contact">接地停稳</option></select>
+    <p class="description" id="phase"></p>
+  </div>
+  <div class="cards">
+    <section class="card">
+      <h2>已经练了多少</h2>
+      <p id="steps" class="value">—</p>
+      <progress id="progress" value="0" max="100" aria-label="训练总进度"></progress>
+      <p class="description" id="remaining">训练推进一步，模拟器就记录一次控制过程。</p>
+    </section>
+    <section class="card">
+      <h2>最近 100 次练习</h2>
+      <p id="success" class="value">—</p>
+      <p class="description" id="criterion">训练中，位置和高度达到要求就记一次成功。</p>
+    </section>
+    <section class="card">
+      <h2 id="assessment-title">低速降落试飞</h2>
+      <p id="holdout" class="value">等待训练</p>
+      <p class="description" id="assessment">训练结束后试飞 100 次。达到位置和高度要求，且末速不超过 0.3 米/秒，才算通过。</p>
+    </section>
+  </div>
+  <section class="chart">
+    <div class="chart-header">
+      <div>
+        <h2 id="chart-title">训练中有多少次降到目标</h2>
+        <p class="description" id="history">曲线上的每一点对应当时最近 100 次练习。</p>
+      </div>
+      <div class="controls">
+        <span class="legend description">本机训练</span>
+        <label id="paper-control"><input type="checkbox" id="paper"> 显示论文参考线</label>
+      </div>
+    </div>
+    <canvas id="chart" role="img" aria-label="横轴为累计训练步数，纵轴为最近一百次练习的成功比例。"></canvas>
+    <p class="description" id="point">把鼠标放到曲线上查看历史数值。</p>
+  </section>
+  <footer id="update">页面每 10 秒更新。</footer>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  const chart = el('chart');
+  const ctx = chart.getContext('2d');
+  const number = new Intl.NumberFormat('zh-CN');
+  const time = new Intl.DateTimeFormat('zh-CN', { timeZone:'Asia/Shanghai', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' });
+  const stages = {
+    training:'正在训练', evaluation:'正在试飞', report:'正在整理结果',
+    complete:'实验已完成', interrupted:'实验已中断', early_stop:'已按检查点收尾', waiting:'等待下一阶段'
+  };
+  let state;
+  let pointer = null;
+  if (new URLSearchParams(window.location.search).get('view') === 'contact') el('view').value = 'contact';
+
+  function render(data) {
+    state = data;
+    const earlyStop = data.stopped_at_checkpoint;
+    const contact = data.view === 'contact';
+    el('experiment-view').hidden = !data.experiment && !data.residual;
+    el('view-label').hidden = el('view').hidden = Boolean(data.residual);
+    el('phase').textContent = data.phase || '';
+    el('paper-control').hidden = data.compare_with_paper === false;
+    el('criterion').textContent = contact ? '在垫内低速接触并停稳半秒，才记一次成功。'
+      : '训练中，位置和高度达到要求就记一次成功。';
+    el('assessment-title').textContent = contact ? '独立接地停稳试飞' : '低速降落试飞';
+    el('chart-title').textContent = contact ? '训练中有多少次接地停稳' : '训练中有多少次降到目标';
+    el('status').textContent = stages[earlyStop ? 'early_stop' : data.status];
+    el('status').dataset.error = String(data.status === 'interrupted');
+    el('steps').textContent = (data.steps / 10000).toFixed(1) + ' 万步';
+    const percent = 100 * data.steps / data.goal;
+    el('progress').value = percent;
+    const minutes = Math.ceil(data.remaining_seconds / 60);
+    const estimate = data.status === 'training' && data.remaining_seconds !== null
+      ? '，按当前速度还需约 ' + (minutes >= 60 ? Math.floor(minutes / 60) + ' 小时 ' : '') + minutes % 60 + ' 分钟' : '';
+    el('remaining').textContent = earlyStop
+      ? '本轮使用约 500 万步的检查点收尾。'
+      : '已完成 ' + percent.toFixed(1) + '%' + estimate + '。';
+    el('success').textContent = data.steps
+      ? Math.round(data.success_rate * (data.rolling_episodes || 100)) + ' / ' + (data.rolling_episodes || 100) + ' 次'
+      : '等待训练';
+    if (data.holdout_successes !== null) {
+      el('holdout').textContent = data.holdout_successes + ' / ' + (data.evaluation_goal || 100) + ' 次';
+      el('assessment').textContent = data.residual ? '原垫位留出验收要求至少 ' + data.holdout_goal + ' 次。' : earlyStop
+        ? '500 万步检查点的独立试飞。低速通过要求末速不超过 0.3 米/秒。'
+        : (contact ? '接地停稳验收目标为至少 80 次，垫外起点也须达到 80%。'
+          : '低速判定要求末速不超过 0.3 米/秒。验收目标是至少 ' + data.holdout_goal + ' 次。');
+    } else if (data.status === 'evaluation' && (!data.residual || data.evaluation_completed)) {
+      el('holdout').textContent = '正在试飞';
+      el('assessment').textContent = '已完成 ' + data.evaluation_completed + ' / ' + (data.evaluation_goal || 500) + ' 次试飞。';
+    } else if (data.residual) {
+      el('holdout').textContent = data.development ? data.development[1] + ' / ' + data.development[2] + ' 次' : '等待独立试飞';
+      el('assessment').textContent = data.development ? '原垫位开发集，检查点 ' + number.format(data.development[0]) + ' 步。'
+        : '正式留出试飞使用训练结束时的权重，共 500 个原垫位起点。';
+    } else {
+      el('holdout').textContent = '等待独立试飞';
+      el('assessment').textContent = contact ? '两组使用同一批 100 个起点。'
+        : '训练结束后试飞。达到位置和高度要求，且末速不超过 0.3 米/秒，才算通过。';
+    }
+    if (data.resume_at) {
+      el('history').textContent = '每一点对应当时最近 100 次练习。虚线标出重启后接续的 ' + number.format(data.resume_at) + ' 步。';
+    } else if (data.residual) {
+      el('history').textContent = '曲线统计最近 100 个已结束训练回合。学习策略已修正 '
+        + number.format(data.corrected_steps) + ' 个交互步的推力。';
+    } else {
+      el('history').textContent = '曲线上的每一点对应当时最近 100 次练习。';
+    }
+    const updated = earlyStop ? '收尾归档于 ' : '训练数据最后写入于 ';
+    el('update').textContent = updated + time.format(new Date(data.updated_at * 1000)) + '。页面每 10 秒更新。';
+    draw();
+  }
+
+  function draw() {
+    if (!state) return;
+    const width = chart.clientWidth, height = chart.clientHeight;
+    if (!width || !height) return;
+    const ratio = devicePixelRatio || 1;
+    chart.width = Math.round(width * ratio);
+    chart.height = Math.round(height * ratio);
+    ctx.scale(ratio, ratio);
+    const left = 47, right = width - 23, top = 15, bottom = height - 32;
+    const xMax = state.residual ? Math.min(state.goal, Math.max(100000, Math.ceil(state.steps / 100000) * 100000)) : state.goal;
+    const x = step => left + (right - left) * step / xMax;
+    const y = fraction => bottom - fraction * (bottom - top);
+    ctx.font = '12px system-ui,sans-serif';
+    ctx.fillStyle = '#4e655d';
+    ctx.strokeStyle = '#dce7e0';
+    ctx.textAlign = 'right';
+    [0,.25,.5,.75,1].forEach(rate => {
+      const position = y(rate);
+      ctx.beginPath(); ctx.moveTo(left,position); ctx.lineTo(right,position); ctx.stroke();
+      ctx.fillText(Math.round(rate * 100) + '%', left - 7, position + 4);
+    });
+    ctx.textAlign = 'center';
+    const divisions = width < 480 ? 2 : 5;
+    for (let i = 0; i <= divisions; i++) {
+      const step = xMax * i / divisions;
+      ctx.fillText(i ? Math.round(step / 10000) + ' 万' : '0', x(step), bottom + 21);
+    }
+    if (state.resume_at) {
+      const line = x(state.resume_at);
+      ctx.strokeStyle = '#66786f'; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(line,top); ctx.lineTo(line,bottom); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const series = (points, color) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+      points.forEach(([step,rate], index) => {
+        if (index === 0) ctx.moveTo(x(step), y(rate));
+        else ctx.lineTo(x(step), y(rate));
+      });
+      ctx.stroke();
+    };
+    const showingPaper = el('paper').checked && state.compare_with_paper !== false;
+    if (showingPaper) series(state.paper, '#a75232');
+    series(state.training, '#147359');
+    if (pointer !== null && state.training.length) {
+      const closest = state.training.reduce((a,b) => Math.abs(x(a[0])-pointer) <= Math.abs(x(b[0])-pointer) ? a : b);
+      ctx.fillStyle = '#147359'; ctx.beginPath(); ctx.arc(x(closest[0]), y(closest[1]), 4, 0, Math.PI * 2); ctx.fill();
+      el('point').textContent = number.format(closest[0]) + ' 步时，最近 100 次练习有 ' + Math.round(closest[1] * 100) + ' 次成功。';
+    } else {
+      el('point').textContent = showingPaper ? '橙线为论文图 7 的估读值。' : '把鼠标放到曲线上查看历史数值。';
+    }
+  }
+
+  chart.addEventListener('pointermove', event => { pointer = event.offsetX; draw(); });
+  chart.addEventListener('pointerleave', () => { pointer = null; draw(); });
+  el('paper').addEventListener('change', draw);
+  el('view').addEventListener('change', refresh);
+  window.addEventListener('resize', draw);
+
+  async function refresh() {
+    try {
+      const view = el('view').value;
+      const response = await fetch('/progress?view=' + view, { cache:'no-store' });
+      if (!response.ok) throw new Error(response.status);
+      const data = await response.json();
+      if (el('view').value === view) render(data);
+    } catch {
+      el('status').textContent = '暂时读不到数据';
+      el('status').dataset.error = 'true';
+    }
+  }
+  refresh();
+  setInterval(refresh, 10000);
+</script>
+</html>

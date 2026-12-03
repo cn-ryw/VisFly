@@ -1,0 +1,580 @@
+{
+  "development_seeds_inclusive": [
+    51100,
+    51199
+  ],
+  "historical_runtime": {
+    "visfly_commit": "7b0a4534b57051fd9b00ab4e561496f9abaacab1",
+    "source": "paper-crossing-20261123/source",
+    "asset_revision": "134192bd343b618764e4497abb00e2dfd23a0b81",
+    "asset_manifest_sha256": "b1f307d01ca3cdee91fd9ee03d44968edf6c715d0602020d35604105a2a2dea6",
+    "verified_asset_files": 644,
+    "landing_scene": "paper-crossing-20261123/setup/frozen-runtime/spy_datasets/configs/garage_landing/garage_landing_0.scene_instance.json",
+    "landing_scene_sha256": "f8d1ba5b86c0fb099221af68922ee13709d1f9c871d4b4a32e8e8272d4a22d55",
+    "renderer_commit": "3f89600c942a4dee1866a589acd6e59741952a9f",
+    "renderer_path": "paper-crossing-20261123/setup/frozen-runtime/renderer-lib/habitat_sim/_ext/habitat_sim_bindings.cpython-39-x86_64-linux-gnu.so",
+    "renderer_sha256": "2b43e49588093b7e481a6147df7fe487ada75a4065417a08229e8a6558ca1708",
+    "python": "3.9.18 (main, Sep 11 2023, 13:41:44) \n[GCC 11.2.0]",
+    "torch": "2.2.1",
+    "cuda": "12.1",
+    "numpy": "1.23.5"
+  },
+  "calibration_visible_cases": 25,
+  "calibration_invalid_cases_rejected": 10,
+  "calibration_max_error_m": 0.022512632025489254,
+  "controllers": {
+    "initial": {
+      "nominal": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 92,
+          "outside_episodes": 73,
+          "outside_settled": 66,
+          "outcomes": {
+            "settled": 92,
+            "timeout": 8
+          },
+          "median_first_contact_speed_m_s": 0.26625177806047584,
+          "median_settle_margin_s": 2.56,
+          "p95_first_contact_speed_m_s": 0.2673745037626664
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 98,
+          "outside_episodes": 73,
+          "outside_settled": 72,
+          "outcomes": {
+            "settled": 98,
+            "timeout": 2
+          },
+          "median_first_contact_speed_m_s": 0.2663762990780623,
+          "median_settle_margin_s": 2.56,
+          "p95_first_contact_speed_m_s": 0.26725783095501005
+        }
+      },
+      "sources": {
+        "visual_servo.py": "ab9a9cac1aac90e9754796c8701fb5958e18b815cb463736c2ddcd2890e5ce69",
+        "vision_target.py": "6c2c502136fd5375cc379873a431b8da20b8fb0311393776abf85c8f8e70086d",
+        "contact_landing.py": "dc1f218d81d75f8cacf9c8d9591fac0c449f61cd55e483756827e7fed6972a69",
+        "servo_evaluation.py": "be28aad3dc6ae92b9c89aad7308691426061b9eab99f3c0aaed10b5a1e9500db"
+      },
+      "left": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 93,
+          "outside_episodes": 74,
+          "outside_settled": 69,
+          "outcomes": {
+            "settled": 93,
+            "timeout": 7
+          },
+          "median_first_contact_speed_m_s": 0.2663331206153634,
+          "median_settle_margin_s": 2.56,
+          "p95_first_contact_speed_m_s": 0.26933988755474636
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 98,
+          "outside_episodes": 74,
+          "outside_settled": 72,
+          "outcomes": {
+            "settled": 98,
+            "timeout": 2
+          },
+          "median_first_contact_speed_m_s": 0.26628288178371107,
+          "median_settle_margin_s": 2.54,
+          "p95_first_contact_speed_m_s": 0.2691375690007978
+        }
+      },
+      "right": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 96,
+          "outside_episodes": 79,
+          "outside_settled": 77,
+          "outcomes": {
+            "settled": 96,
+            "timeout": 4
+          },
+          "median_first_contact_speed_m_s": 0.26630693414663736,
+          "median_settle_margin_s": 2.54,
+          "p95_first_contact_speed_m_s": 0.2685975314783816
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 98,
+          "outside_episodes": 79,
+          "outside_settled": 78,
+          "outcomes": {
+            "settled": 98,
+            "timeout": 2
+          },
+          "median_first_contact_speed_m_s": 0.26628451880478504,
+          "median_settle_margin_s": 2.54,
+          "p95_first_contact_speed_m_s": 0.2690850828125721
+        }
+      }
+    },
+    "post_contact_gain": {
+      "nominal": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 96,
+          "outside_episodes": 73,
+          "outside_settled": 70,
+          "outcomes": {
+            "settled": 96,
+            "timeout": 4
+          },
+          "median_first_contact_speed_m_s": 0.26625177806047584,
+          "median_settle_margin_s": 2.6,
+          "p95_first_contact_speed_m_s": 0.2673745037626664
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 93,
+          "outside_episodes": 73,
+          "outside_settled": 68,
+          "outcomes": {
+            "settled": 93,
+            "timeout": 7
+          },
+          "median_first_contact_speed_m_s": 0.2663762990780623,
+          "median_settle_margin_s": 2.62,
+          "p95_first_contact_speed_m_s": 0.26725783095501005
+        }
+      },
+      "sources": {
+        "visual_servo.py": "43cfa4d5c44300075515d3a704b6b823eb4bbf0479c9899b63d5ab5eebb506d9",
+        "vision_target.py": "8982c87b25317ab7b1573e118ad6435807cd68e8140a6be55210c7d25150c8f0",
+        "contact_landing.py": "dc1f218d81d75f8cacf9c8d9591fac0c449f61cd55e483756827e7fed6972a69",
+        "servo_evaluation.py": "be28aad3dc6ae92b9c89aad7308691426061b9eab99f3c0aaed10b5a1e9500db"
+      },
+      "left": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 93,
+          "outside_episodes": 74,
+          "outside_settled": 69,
+          "outcomes": {
+            "settled": 93,
+            "timeout": 7
+          },
+          "median_first_contact_speed_m_s": 0.2663331206153634,
+          "median_settle_margin_s": 2.6,
+          "p95_first_contact_speed_m_s": 0.26933988755474636
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 96,
+          "outside_episodes": 74,
+          "outside_settled": 71,
+          "outcomes": {
+            "settled": 96,
+            "timeout": 4
+          },
+          "median_first_contact_speed_m_s": 0.26628288178371107,
+          "median_settle_margin_s": 2.6,
+          "p95_first_contact_speed_m_s": 0.2691375690007978
+        }
+      },
+      "right": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 99,
+          "outside_episodes": 79,
+          "outside_settled": 78,
+          "outcomes": {
+            "settled": 99,
+            "timeout": 1
+          },
+          "median_first_contact_speed_m_s": 0.26630693414663736,
+          "median_settle_margin_s": 2.6,
+          "p95_first_contact_speed_m_s": 0.2685975314783816
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 99,
+          "outside_episodes": 79,
+          "outside_settled": 79,
+          "outcomes": {
+            "settled": 99,
+            "timeout": 1
+          },
+          "median_first_contact_speed_m_s": 0.26628451880478504,
+          "median_settle_margin_s": 2.6,
+          "p95_first_contact_speed_m_s": 0.2690850828125721
+        }
+      }
+    },
+    "pre_contact_leveling": {
+      "nominal": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 100,
+          "outside_episodes": 73,
+          "outside_settled": 73,
+          "outcomes": {
+            "settled": 100
+          },
+          "median_first_contact_speed_m_s": 0.26742292024508507,
+          "median_settle_margin_s": 2.66,
+          "p95_first_contact_speed_m_s": 0.2754932353809652
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 98,
+          "outside_episodes": 73,
+          "outside_settled": 71,
+          "outcomes": {
+            "settled": 98,
+            "timeout": 2
+          },
+          "median_first_contact_speed_m_s": 0.267355422914949,
+          "median_settle_margin_s": 2.67,
+          "p95_first_contact_speed_m_s": 0.2758874733660002
+        }
+      },
+      "sources": {
+        "visual_servo.py": "cc2a777588241928a767a11adc078600c6a3e954bda8d8a0ff38064cf1ab9b75",
+        "vision_target.py": "8982c87b25317ab7b1573e118ad6435807cd68e8140a6be55210c7d25150c8f0",
+        "contact_landing.py": "dc1f218d81d75f8cacf9c8d9591fac0c449f61cd55e483756827e7fed6972a69",
+        "servo_evaluation.py": "be28aad3dc6ae92b9c89aad7308691426061b9eab99f3c0aaed10b5a1e9500db"
+      },
+      "left": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 100,
+          "outside_episodes": 74,
+          "outside_settled": 74,
+          "outcomes": {
+            "settled": 100
+          },
+          "median_first_contact_speed_m_s": 0.26754989095464576,
+          "median_settle_margin_s": 2.66,
+          "p95_first_contact_speed_m_s": 0.27691064331436693
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 100,
+          "outside_episodes": 74,
+          "outside_settled": 74,
+          "outcomes": {
+            "settled": 100
+          },
+          "median_first_contact_speed_m_s": 0.26750826300814967,
+          "median_settle_margin_s": 2.66,
+          "p95_first_contact_speed_m_s": 0.2766971446576734
+        }
+      },
+      "right": {
+        "oracle": {
+          "episodes": 100,
+          "settled": 100,
+          "outside_episodes": 79,
+          "outside_settled": 79,
+          "outcomes": {
+            "settled": 100
+          },
+          "median_first_contact_speed_m_s": 0.26831150074421123,
+          "median_settle_margin_s": 2.66,
+          "p95_first_contact_speed_m_s": 0.2767178262060692
+        },
+        "visual": {
+          "episodes": 100,
+          "settled": 100,
+          "outside_episodes": 79,
+          "outside_settled": 79,
+          "outcomes": {
+            "settled": 100
+          },
+          "median_first_contact_speed_m_s": 0.26795296427577686,
+          "median_settle_margin_s": 2.66,
+          "p95_first_contact_speed_m_s": 0.2769452422739893
+        }
+      }
+    }
+  },
+  "paired_initial_observations_verified": true,
+  "pre_contact_leveling_gate": {
+    "passed": true,
+    "failures": []
+  },
+  "single_seed_imitation_pilot": {
+    "raw": {
+      "training_seed": 0,
+      "demonstration_interactions": 41472,
+      "policy_interactions": 36864,
+      "optimizer_updates": 2816,
+      "checkpoint_sha256": "fc7a94e684ff9d2f3f3f6a59890cc98213804b38d9d1dba4c90d9cba66d47972",
+      "unassisted_training_settled": 1,
+      "unassisted_training_episodes": 72,
+      "training_success_rate_last_100": 0.6,
+      "development_round_08": {
+        "nominal": {
+          "settled": 92,
+          "episodes": 100,
+          "outcomes": {
+            "settled": 92,
+            "hard_impact": 8
+          },
+          "failed_first_contact_speed_exceeding_limit": 8,
+          "failed_median_first_contact_speed_m_s": 0.30569240485639204
+        },
+        "left": {
+          "settled": 42,
+          "episodes": 100,
+          "outcomes": {
+            "settled": 42,
+            "hard_impact": 58
+          },
+          "failed_first_contact_speed_exceeding_limit": 58,
+          "failed_median_first_contact_speed_m_s": 0.30773073422445757
+        },
+        "right": {
+          "settled": 97,
+          "episodes": 100,
+          "outcomes": {
+            "settled": 97,
+            "hard_impact": 3
+          },
+          "failed_first_contact_speed_exceeding_limit": 3,
+          "failed_median_first_contact_speed_m_s": 0.3058551088359062
+        }
+      }
+    },
+    "relative": {
+      "training_seed": 0,
+      "demonstration_interactions": 41472,
+      "policy_interactions": 36864,
+      "optimizer_updates": 2816,
+      "checkpoint_sha256": "6aea11b8b4bef4b496ce418c500ff23d21b69b52cc47936aa05481c7c660831a",
+      "unassisted_training_settled": 35,
+      "unassisted_training_episodes": 68,
+      "training_success_rate_last_100": 0.8,
+      "development_round_08": {
+        "nominal": {
+          "settled": 76,
+          "episodes": 100,
+          "outcomes": {
+            "hard_impact": 24,
+            "settled": 76
+          },
+          "failed_first_contact_speed_exceeding_limit": 24,
+          "failed_median_first_contact_speed_m_s": 0.3081984544614036
+        },
+        "left": {
+          "settled": 69,
+          "episodes": 100,
+          "outcomes": {
+            "hard_impact": 31,
+            "settled": 69
+          },
+          "failed_first_contact_speed_exceeding_limit": 31,
+          "failed_median_first_contact_speed_m_s": 0.308582857840973
+        },
+        "right": {
+          "settled": 59,
+          "episodes": 100,
+          "outcomes": {
+            "settled": 59,
+            "hard_impact": 41
+          },
+          "failed_first_contact_speed_exceeding_limit": 41,
+          "failed_median_first_contact_speed_m_s": 0.3183870418718602
+        }
+      }
+    }
+  },
+  "absolute_xy_ablation": {
+    "paired_layout_order": [
+      "nominal",
+      "left",
+      "right"
+    ],
+    "cpu_training_seed": 0,
+    "cpu_control_repeat_tensors_matched_at_all_nine_checkpoints": true,
+    "shared_demonstration_sha256": "331ae5721be482f704d9406ff9a08355ec4aaa5133e1dda0e796f9c492b9b2a4",
+    "paired_starts_per_condition": 100,
+    "rounds": [
+      {
+        "round": 0,
+        "policy_interactions": 0,
+        "retained_absolute_xy": [
+          1,
+          0,
+          1
+        ],
+        "zeroed_absolute_xy": [
+          44,
+          50,
+          38
+        ]
+      },
+      {
+        "round": 1,
+        "policy_interactions": 4608,
+        "retained_absolute_xy": [
+          33,
+          0,
+          32
+        ],
+        "zeroed_absolute_xy": [
+          25,
+          33,
+          20
+        ]
+      },
+      {
+        "round": 2,
+        "policy_interactions": 9216,
+        "retained_absolute_xy": [
+          87,
+          31,
+          0
+        ],
+        "zeroed_absolute_xy": [
+          4,
+          7,
+          3
+        ]
+      },
+      {
+        "round": 3,
+        "policy_interactions": 13824,
+        "retained_absolute_xy": [
+          1,
+          7,
+          0
+        ],
+        "zeroed_absolute_xy": [
+          72,
+          58,
+          73
+        ]
+      },
+      {
+        "round": 4,
+        "policy_interactions": 18432,
+        "retained_absolute_xy": [
+          8,
+          18,
+          0
+        ],
+        "zeroed_absolute_xy": [
+          56,
+          26,
+          77
+        ]
+      },
+      {
+        "round": 5,
+        "policy_interactions": 23040,
+        "retained_absolute_xy": [
+          96,
+          99,
+          72
+        ],
+        "zeroed_absolute_xy": [
+          48,
+          32,
+          54
+        ]
+      },
+      {
+        "round": 6,
+        "policy_interactions": 27648,
+        "retained_absolute_xy": [
+          64,
+          84,
+          21
+        ],
+        "zeroed_absolute_xy": [
+          94,
+          90,
+          90
+        ]
+      },
+      {
+        "round": 7,
+        "policy_interactions": 32256,
+        "retained_absolute_xy": [
+          91,
+          91,
+          11
+        ],
+        "zeroed_absolute_xy": [
+          6,
+          9,
+          4
+        ]
+      },
+      {
+        "round": 8,
+        "policy_interactions": 36864,
+        "retained_absolute_xy": [
+          65,
+          79,
+          1
+        ],
+        "zeroed_absolute_xy": [
+          100,
+          87,
+          80
+        ]
+      }
+    ],
+    "selected_by_development_set": {
+      "raw": {
+        "round": 5,
+        "settled_by_condition": {
+          "nominal": 96,
+          "left": 99,
+          "right": 72
+        }
+      },
+      "raw-no-xy": {
+        "round": 6,
+        "settled_by_condition": {
+          "nominal": 94,
+          "left": 90,
+          "right": 90
+        }
+      }
+    },
+    "largest_same_seed_raw_cuda_repeat_gap": {
+      "round": 6,
+      "condition": "nominal",
+      "gap_in_successes": 96,
+      "original_raw": 96,
+      "repeated_raw": 0,
+      "masked_raw": 62
+    },
+    "best_cuda_diagnostic_by_profile": {
+      "original_raw": {
+        "round": 6,
+        "settled": {
+          "nominal": 96,
+          "left": 83,
+          "right": 95
+        }
+      },
+      "repeated_raw": {
+        "round": 7,
+        "settled": {
+          "nominal": 99,
+          "left": 98,
+          "right": 90
+        }
+      },
+      "masked_raw": {
+        "round": 7,
+        "settled": {
+          "nominal": 100,
+          "left": 98,
+          "right": 100
+        }
+      }
+    }
+  }
+}

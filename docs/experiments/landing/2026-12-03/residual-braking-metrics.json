@@ -1,0 +1,1537 @@
+{
+  "pilot_training": {
+    "0": {
+      "policy_interactions": 36864,
+      "optimizer_updates": 2816,
+      "corrected_steps_total": 9888,
+      "reference_action_steps": 0,
+      "checkpoint_sha256": "66a85a4fdd06f9b04b7ed0ab48bc3e1f0578fc535b70a3264180f5ee3f3e795a"
+    },
+    "1": {
+      "policy_interactions": 36864,
+      "optimizer_updates": 2816,
+      "corrected_steps_total": 9895,
+      "reference_action_steps": 0,
+      "checkpoint_sha256": "815ea931c2d1e73bc2531b59c06c991ecd8afc764ae7968b36972c03d30154e7"
+    },
+    "2": {
+      "policy_interactions": 36864,
+      "optimizer_updates": 2816,
+      "corrected_steps_total": 9896,
+      "reference_action_steps": 0,
+      "checkpoint_sha256": "5e2bb73e276b4bf4bda3026d18c2663a99e1dcbcb0349706572bdd65acfec88d"
+    }
+  },
+  "pilot_development": {
+    "0": {
+      "native": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 9235,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "success": 100
+        }
+      },
+      "nominal": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12817,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.1818633579628033
+      },
+      "left": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12814,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18438287577093385
+      },
+      "right": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12809,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.1847204540629098
+      }
+    },
+    "1": {
+      "native": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 9234,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "success": 100
+        }
+      },
+      "nominal": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12800,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18261603675261998
+      },
+      "left": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12805,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18586127798692134
+      },
+      "right": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12810,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.1850401780596162
+      }
+    },
+    "2": {
+      "native": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 9234,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "success": 100
+        }
+      },
+      "nominal": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12799,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18214952162182052
+      },
+      "left": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12803,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18535146148579693
+      },
+      "right": {
+        "successes": 100,
+        "episodes": 100,
+        "evaluation_interactions": 12812,
+        "episodes_with_correction": 100,
+        "outcomes": {
+          "settled": 100
+        },
+        "p95_first_contact_speed_m_s": 0.18704451109386913
+      }
+    }
+  },
+  "paired_initial_observations_across_training_seeds": true,
+  "fixed_braking_development": {
+    "nominal": {
+      "episodes": 100,
+      "settled": 100,
+      "p95_first_contact_speed_m_s": 0.12110875622091077,
+      "median_settle_margin_s": 2.46
+    },
+    "left": {
+      "episodes": 100,
+      "settled": 100,
+      "p95_first_contact_speed_m_s": 0.1250629312666692,
+      "median_settle_margin_s": 2.4699999999999998
+    },
+    "right": {
+      "episodes": 100,
+      "settled": 100,
+      "p95_first_contact_speed_m_s": 0.12451257105990313,
+      "median_settle_margin_s": 2.46
+    }
+  },
+  "fixed_braking_comparison_2506752": {
+    "fixed_braking_descent_scale": 0.5,
+    "fixed_braking_training_interactions": 0,
+    "learned_policy_interactions": 2506752,
+    "learned_checkpoint_sha256": "988fe3085ee9cf4fd135bf788c9a0fe5d9fbe55bccc8f146ccd680ed876719a0",
+    "paired_initial_observations_verified": true,
+    "groups": {
+      "native": {
+        "fixed_braking": {
+          "successes": 100,
+          "episodes": 100
+        },
+        "learned": {
+          "successes": 100,
+          "episodes": 100
+        },
+        "paired_success_difference": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ]
+        }
+      },
+      "nominal": {
+        "fixed_braking": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.12110875622091077,
+          "median_settle_margin_s": 2.46
+        },
+        "learned": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.18042325852637314,
+          "median_settle_margin_s": 2.56
+        },
+        "paired_success_difference": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ]
+        },
+        "paired_first_contact_and_timing": {
+          "paired_episodes": 100,
+          "median_learned_minus_fixed_contact_speed_m_s": 0.06817657558179196,
+          "fixed_softer_episodes": 100,
+          "median_steps_fixed_minus_learned": 3.5,
+          "learned_settled_sooner_episodes": 100,
+          "fixed_settled_sooner_episodes": 0
+        }
+      },
+      "left-30cm": {
+        "fixed_braking": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.1250629312666692,
+          "median_settle_margin_s": 2.4699999999999998
+        },
+        "learned": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.1816732693584633,
+          "median_settle_margin_s": 2.56
+        },
+        "paired_success_difference": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ]
+        },
+        "paired_first_contact_and_timing": {
+          "paired_episodes": 100,
+          "median_learned_minus_fixed_contact_speed_m_s": 0.06787899476670761,
+          "fixed_softer_episodes": 100,
+          "median_steps_fixed_minus_learned": 4.0,
+          "learned_settled_sooner_episodes": 100,
+          "fixed_settled_sooner_episodes": 0
+        }
+      },
+      "right-30cm": {
+        "fixed_braking": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.12451257105990313,
+          "median_settle_margin_s": 2.46
+        },
+        "learned": {
+          "successes": 100,
+          "episodes": 100,
+          "p95_first_contact_speed_m_s": 0.18139171766150586,
+          "median_settle_margin_s": 2.56
+        },
+        "paired_success_difference": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ]
+        },
+        "paired_first_contact_and_timing": {
+          "paired_episodes": 100,
+          "median_learned_minus_fixed_contact_speed_m_s": 0.06742015848907781,
+          "fixed_softer_episodes": 100,
+          "median_steps_fixed_minus_learned": 4.0,
+          "learned_settled_sooner_episodes": 98,
+          "fixed_settled_sooner_episodes": 1
+        }
+      }
+    }
+  },
+  "shared_demonstrations": {
+    "actual_reference_interactions": 41472,
+    "labeled_active_steps": 11146,
+    "sha256": "249ff7b39624b8f288b4fb18b92ee9be57528c2e75e96f7f4fce7a632b0fff3b"
+  },
+  "apartment_development": {
+    "episodes": 48,
+    "successes": 47,
+    "outcomes": {
+      "settled": 47,
+      "timeout": 1
+    },
+    "first_observation_valid": 47,
+    "p95_first_contact_speed_m_s": 0.1814701361558545
+  },
+  "resume_check_match_at_policy_interactions": 13824,
+  "formal_training_steps_goal": 10002432,
+  "formal_training_code_commit": "93ce25d17b348f03a4397af60edb93448b0082d6",
+  "formal_validation_protocol_sha256": "44b47efac11219f9f6a9a759250a4f900509748ddcdcc5d4436d7046cfda8276",
+  "verified_training_budget_controls": {
+    "original_ppo": {
+      "policy_interactions": 10002432,
+      "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+      "checkpoint": "landing-contact-20261202/original/train/PPO_10002432.zip"
+    },
+    "demonstration_initialized_ppo": {
+      "policy_interactions": 10002432,
+      "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+      "checkpoint": "landing-contact-20261202/improved/train/PPO_10002432.zip"
+    }
+  },
+  "completed_direct_pilot_development": {
+    "raw": {
+      "rounds": [
+        {
+          "round": 0,
+          "policy_interactions": 0,
+          "nominal_settled": 27,
+          "left_settled": 6,
+          "right_settled": 29
+        },
+        {
+          "round": 1,
+          "policy_interactions": 4608,
+          "nominal_settled": 53,
+          "left_settled": 63,
+          "right_settled": 32
+        },
+        {
+          "round": 2,
+          "policy_interactions": 9216,
+          "nominal_settled": 77,
+          "left_settled": 70,
+          "right_settled": 62
+        },
+        {
+          "round": 3,
+          "policy_interactions": 13824,
+          "nominal_settled": 4,
+          "left_settled": 13,
+          "right_settled": 0
+        },
+        {
+          "round": 4,
+          "policy_interactions": 18432,
+          "nominal_settled": 53,
+          "left_settled": 43,
+          "right_settled": 40
+        },
+        {
+          "round": 5,
+          "policy_interactions": 23040,
+          "nominal_settled": 54,
+          "left_settled": 7,
+          "right_settled": 64
+        },
+        {
+          "round": 6,
+          "policy_interactions": 27648,
+          "nominal_settled": 96,
+          "left_settled": 83,
+          "right_settled": 95
+        },
+        {
+          "round": 7,
+          "policy_interactions": 32256,
+          "nominal_settled": 26,
+          "left_settled": 19,
+          "right_settled": 50
+        },
+        {
+          "round": 8,
+          "policy_interactions": 36864,
+          "nominal_settled": 92,
+          "left_settled": 42,
+          "right_settled": 97
+        }
+      ],
+      "selected_by_development_worst_group_then_sum": 6
+    },
+    "relative": {
+      "rounds": [
+        {
+          "round": 0,
+          "policy_interactions": 0,
+          "nominal_settled": 4,
+          "left_settled": 8,
+          "right_settled": 1
+        },
+        {
+          "round": 1,
+          "policy_interactions": 4608,
+          "nominal_settled": 47,
+          "left_settled": 41,
+          "right_settled": 41
+        },
+        {
+          "round": 2,
+          "policy_interactions": 9216,
+          "nominal_settled": 25,
+          "left_settled": 25,
+          "right_settled": 18
+        },
+        {
+          "round": 3,
+          "policy_interactions": 13824,
+          "nominal_settled": 43,
+          "left_settled": 50,
+          "right_settled": 31
+        },
+        {
+          "round": 4,
+          "policy_interactions": 18432,
+          "nominal_settled": 60,
+          "left_settled": 68,
+          "right_settled": 44
+        },
+        {
+          "round": 5,
+          "policy_interactions": 23040,
+          "nominal_settled": 27,
+          "left_settled": 17,
+          "right_settled": 22
+        },
+        {
+          "round": 6,
+          "policy_interactions": 27648,
+          "nominal_settled": 100,
+          "left_settled": 92,
+          "right_settled": 98
+        },
+        {
+          "round": 7,
+          "policy_interactions": 32256,
+          "nominal_settled": 77,
+          "left_settled": 59,
+          "right_settled": 68
+        },
+        {
+          "round": 8,
+          "policy_interactions": 36864,
+          "nominal_settled": 76,
+          "left_settled": 69,
+          "right_settled": 59
+        }
+      ],
+      "selected_by_development_worst_group_then_sum": 6
+    }
+  },
+  "formal_1007616_steps": {
+    "training_audit": {
+      "verified_policy_interactions": 1007616,
+      "verified_blocks": 82,
+      "optimizer_updates": 6016,
+      "demonstration_interactions": 41472,
+      "reference_action_steps": 0,
+      "labeled_actively_braking_steps": 270455,
+      "applied_learned_correction_steps": 270454,
+      "outcomes": {
+        "settled": 6379
+      },
+      "checkpoint": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_01007616.pt",
+      "checkpoint_sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e",
+      "training_elapsed_s": 1182.520100675989,
+      "p95_training_first_contact_speed_m_s": 0.1834525487833174
+    },
+    "evaluation_paired_with_local_ppo_controls": true,
+    "development": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9235,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "policy_interactions": 1007616,
+        "checkpoint_sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e"
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12800,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17125433974246662,
+        "p95_first_contact_speed_m_s": 0.17964038417543565,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.741,
+        "policy_interactions": 1007616,
+        "checkpoint_sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e"
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12818,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.17141486431236516,
+        "p95_first_contact_speed_m_s": 0.18119913391661374,
+        "median_settle_margin_s": 2.55,
+        "p95_settle_margin_s": 2.7600000000000002,
+        "policy_interactions": 1007616,
+        "checkpoint_sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e"
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "rate": 1.0,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "seeds_inclusive": [
+          51100,
+          51199
+        ],
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12819,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "episodes_with_correction": 100,
+        "first_observation_valid": 100,
+        "median_first_contact_speed_m_s": 0.1716993217904022,
+        "p95_first_contact_speed_m_s": 0.18105259636718873,
+        "median_settle_margin_s": 2.56,
+        "p95_settle_margin_s": 2.7600000000000002,
+        "policy_interactions": 1007616,
+        "checkpoint_sha256": "ec6d9870003d92edd0d059e58e86d9f3e07efb306672719f15e70dbf56056b5e"
+      }
+    }
+  },
+  "formal_2506752_steps": {
+    "training_audit": {
+      "verified_policy_interactions": 2506752,
+      "verified_blocks": 204,
+      "optimizer_updates": 13824,
+      "training_elapsed_s": 3292.7100029659778,
+      "demonstration_interactions": 41472,
+      "reference_action_steps": 0,
+      "applied_learned_correction_steps": 672950,
+      "labeled_policy_steps": 672952,
+      "training_outcomes": {
+        "settled": 15790
+      },
+      "p95_training_first_contact_speed_m_s": 0.18163256143755535
+    },
+    "checkpoint": {
+      "steps": 2506752,
+      "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_02506752.pt",
+      "sha256": "988fe3085ee9cf4fd135bf788c9a0fe5d9fbe55bccc8f146ccd680ed876719a0"
+    },
+    "development": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "p95_first_contact_speed_m_s": 0.18042325852637314,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "p95_first_contact_speed_m_s": 0.1816732693584633,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "p95_first_contact_speed_m_s": 0.18139171766150586,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      }
+    },
+    "differences_vs_million_step_checkpoint": {
+      "from_steps": 1007616,
+      "to_steps": 2506752,
+      "groups": {
+        "native": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {}
+        },
+        "nominal": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.0007828743509374902,
+            "median_settle_margin_s": 0.0
+          }
+        },
+        "left-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.00047413544184957135,
+            "median_settle_margin_s": 0.010000000000000231
+          }
+        },
+        "right-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.000339121294317124,
+            "median_settle_margin_s": 0.0
+          }
+        }
+      }
+    }
+  },
+  "formal_5001216_steps": {
+    "training_audit": {
+      "verified_policy_interactions": 5001216,
+      "verified_blocks": 407,
+      "optimizer_updates": 26816,
+      "training_elapsed_s": 6585.36512059599,
+      "demonstration_interactions": 41472,
+      "reference_action_steps": 0,
+      "applied_learned_correction_steps": 1342717,
+      "labeled_policy_steps": 1342722,
+      "training_outcomes": {
+        "settled": 31566
+      },
+      "p95_training_first_contact_speed_m_s": 0.18114073144694637
+    },
+    "checkpoint": {
+      "steps": 5001216,
+      "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_05001216.pt",
+      "sha256": "2ba7341af24451a6ba25d85be3476df8826d84e782ee215f7a89df72038d84d7"
+    },
+    "development": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "p95_first_contact_speed_m_s": 0.17935583400458463,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "p95_first_contact_speed_m_s": 0.1810957109176776,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "p95_first_contact_speed_m_s": 0.18094509119871804,
+        "median_settle_margin_s": 2.56,
+        "one_sided_95_percent_lower": 0.9704869503929601
+      }
+    },
+    "differences_vs_2506752_step_checkpoint": {
+      "from_steps": 2506752,
+      "to_steps": 5001216,
+      "groups": {
+        "native": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {}
+        },
+        "nominal": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": -0.0010674245217885125,
+            "median_settle_margin_s": 0.0
+          }
+        },
+        "left-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": -0.0005775584407857193,
+            "median_settle_margin_s": 0.0
+          }
+        },
+        "right-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": -0.0004466264627878136,
+            "median_settle_margin_s": 0.0
+          }
+        }
+      }
+    },
+    "equal_budget_nominal_paired_scores": [
+      {
+        "method": "learned",
+        "policy_interactions": 5001216,
+        "condition": "native",
+        "successes": 100,
+        "episodes": 100,
+        "rate": 1.0
+      },
+      {
+        "method": "learned",
+        "policy_interactions": 5001216,
+        "condition": "nominal",
+        "successes": 100,
+        "episodes": 100,
+        "rate": 1.0
+      },
+      {
+        "method": "original",
+        "policy_interactions": 5001216,
+        "condition": "native",
+        "successes": 27,
+        "episodes": 100,
+        "rate": 0.27
+      },
+      {
+        "method": "original",
+        "policy_interactions": 5001216,
+        "condition": "nominal",
+        "successes": 0,
+        "episodes": 100,
+        "rate": 0.0
+      },
+      {
+        "method": "improved",
+        "policy_interactions": 5001216,
+        "condition": "native",
+        "successes": 0,
+        "episodes": 100,
+        "rate": 0.0
+      },
+      {
+        "method": "improved",
+        "policy_interactions": 5001216,
+        "condition": "nominal",
+        "successes": 0,
+        "episodes": 100,
+        "rate": 0.0
+      }
+    ],
+    "paired_replay": {
+      "video": "landing-relative-20261203/residual-formal/seed-0/figures/development-5001216/paired-landing-seed-51100.mp4",
+      "video_sha256": "551b2b7d0dc0119f6f86d1af2376650e97f77a85afbf95e79003f3f5cfe504ef",
+      "seed": 51100,
+      "paired_initial_observations_verified": true
+    }
+  },
+  "formal_10002432_steps": {
+    "training_audit": {
+      "training_seed": 0,
+      "verified_policy_interactions": 10002432,
+      "verified_blocks": 814,
+      "optimizer_updates": 52864,
+      "training_elapsed_s": 11953.771827981982,
+      "demonstration_interactions": 41472,
+      "reference_action_steps": 0,
+      "applied_learned_correction_steps": 2685544,
+      "labeled_policy_steps": 2685553,
+      "training_outcomes": {
+        "settled": 62906
+      },
+      "p95_training_first_contact_speed_m_s": 0.18082892890833863,
+      "training_contact_window": {
+        "step_interval": [
+          9000000,
+          10000000
+        ],
+        "completed_episodes": 6314,
+        "settled": 6314
+      }
+    },
+    "checkpoint": {
+      "steps": 10002432,
+      "path": "landing-relative-20261203/residual-formal/seed-0/checkpoints/steps_10002432.pt",
+      "sha256": "66ac9ba49fce379cc0f675e4e0175626ebf0dafd4e0f6d18ebcd86a2736ac197"
+    },
+    "development": {
+      "native": {
+        "episodes": 100,
+        "successes": 100,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "outcomes": {
+          "success": 100
+        },
+        "evaluation_interactions": 9233,
+        "first_observation_valid": 100,
+        "passed": true
+      },
+      "nominal": {
+        "episodes": 100,
+        "successes": 100,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "outside_starts": 73,
+        "outside_successes": 73,
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12792,
+        "median_first_contact_speed_m_s": 0.17177636918496947,
+        "p95_first_contact_speed_m_s": 0.1800112996009243,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 100,
+        "passed": true
+      },
+      "left-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "outside_starts": 74,
+        "outside_successes": 74,
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12804,
+        "median_first_contact_speed_m_s": 0.17201237241665845,
+        "p95_first_contact_speed_m_s": 0.18131771026428564,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 100,
+        "passed": true
+      },
+      "right-30cm": {
+        "episodes": 100,
+        "successes": 100,
+        "one_sided_95_percent_lower": 0.9704869503929601,
+        "outside_starts": 79,
+        "outside_successes": 79,
+        "outcomes": {
+          "settled": 100
+        },
+        "evaluation_interactions": 12821,
+        "median_first_contact_speed_m_s": 0.17203865900182097,
+        "p95_first_contact_speed_m_s": 0.18126142799110356,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 100,
+        "passed": true
+      }
+    },
+    "differences_vs_5001216_step_checkpoint": {
+      "from_steps": 5001216,
+      "to_steps": 10002432,
+      "groups": {
+        "native": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {}
+        },
+        "nominal": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.0006554655963396661,
+            "median_settle_margin_s": 0.0
+          }
+        },
+        "left-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.00022199934660804832,
+            "median_settle_margin_s": 0.0
+          }
+        },
+        "right-30cm": {
+          "success_rate_difference": 0.0,
+          "new_only": 0,
+          "control_only": 0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            -0.04287403023843849,
+            0.04287403023843849
+          ],
+          "descriptive_change_in_metrics": {
+            "p95_first_contact_speed_m_s": 0.0003163367923855187,
+            "median_settle_margin_s": 0.0
+          }
+        }
+      }
+    },
+    "holdout_accepted": true,
+    "holdout": {
+      "native": {
+        "episodes": 500,
+        "successes": 500,
+        "one_sided_95_percent_lower": 0.9940264484836504,
+        "outside_starts": 372,
+        "outside_successes": 372,
+        "outcomes": {
+          "success": 500
+        },
+        "evaluation_interactions": 45879,
+        "first_observation_valid": 500,
+        "passed": true
+      },
+      "nominal": {
+        "episodes": 500,
+        "successes": 500,
+        "one_sided_95_percent_lower": 0.9940264484836504,
+        "outside_starts": 372,
+        "outside_successes": 372,
+        "outcomes": {
+          "settled": 500
+        },
+        "evaluation_interactions": 63678,
+        "median_first_contact_speed_m_s": 0.17209773657290006,
+        "p95_first_contact_speed_m_s": 0.17991272623453022,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 500,
+        "passed": true
+      },
+      "left-35cm": {
+        "episodes": 200,
+        "successes": 200,
+        "one_sided_95_percent_lower": 0.9851329607687279,
+        "outside_starts": 161,
+        "outside_successes": 161,
+        "outcomes": {
+          "settled": 200
+        },
+        "evaluation_interactions": 25455,
+        "median_first_contact_speed_m_s": 0.1741030028509772,
+        "p95_first_contact_speed_m_s": 0.1811339244827019,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 200,
+        "passed": true
+      },
+      "right-35cm": {
+        "episodes": 200,
+        "successes": 200,
+        "one_sided_95_percent_lower": 0.9851329607687279,
+        "outside_starts": 160,
+        "outside_successes": 160,
+        "outcomes": {
+          "settled": 200
+        },
+        "evaluation_interactions": 25414,
+        "median_first_contact_speed_m_s": 0.17295233152445205,
+        "p95_first_contact_speed_m_s": 0.1811062332860669,
+        "median_settle_margin_s": 2.58,
+        "first_observation_valid": 200,
+        "passed": true
+      },
+      "apartment": {
+        "episodes": 200,
+        "successes": 193,
+        "one_sided_95_percent_lower": 0.9352674778631515,
+        "outside_starts": 141,
+        "outside_successes": 134,
+        "outcomes": {
+          "timeout": 6,
+          "settled": 193,
+          "obstacle": 1
+        },
+        "evaluation_interactions": 26166,
+        "median_first_contact_speed_m_s": 0.17164021798654963,
+        "p95_first_contact_speed_m_s": 0.1797800542232746,
+        "median_settle_margin_s": 2.56,
+        "first_observation_valid": 194,
+        "passed": true
+      }
+    },
+    "apartment_failures": [
+      {
+        "seed": 59000,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null,
+        "valid_target_observation_steps": 0,
+        "terminal_altitude_m": 1.3553805351257324
+      },
+      {
+        "seed": 59020,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null
+      },
+      {
+        "seed": 59027,
+        "outcome": "obstacle",
+        "steps": 9,
+        "start_outside": true,
+        "target_available_on_first_step": true,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null,
+        "valid_target_observation_steps": 9,
+        "terminal_altitude_m": 1.5665453672409058
+      },
+      {
+        "seed": 59033,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null
+      },
+      {
+        "seed": 59052,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null,
+        "valid_target_observation_steps": 0,
+        "terminal_altitude_m": 1.4052402973175049
+      },
+      {
+        "seed": 59113,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null,
+        "valid_target_observation_steps": 0,
+        "terminal_altitude_m": 1.4218354225158691
+      },
+      {
+        "seed": 59192,
+        "outcome": "timeout",
+        "steps": 256,
+        "start_outside": true,
+        "target_available_on_first_step": false,
+        "correction_steps": 0,
+        "first_contact_speed_m_s": null,
+        "valid_target_observation_steps": 0,
+        "terminal_altitude_m": 1.409938931465149
+      }
+    ],
+    "apartment_obstacle_replay": {
+      "seed": 59027,
+      "video": "landing-relative-20261203/residual-formal/seed-0/figures/holdout-diagnostics/apartment-obstacle-seed-59027.mp4",
+      "video_sha256": "05703393377839d43b5219944950d547b0daa937cf9e6e99445ebbeb5c3c6656",
+      "trace_sha256": "8749e5366d56c690c0825a37d9463a98cd363552c9968323b2682ced704bca7a"
+    },
+    "paper_figure_7_9000000_to_10000000_training_rate_estimate": 0.9593640855548178,
+    "holdout_ppo_controls": {
+      "original": {
+        "native": {
+          "policy_interactions": 10002432,
+          "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+          "successes": 128,
+          "episodes": 500,
+          "outside_successes": 0,
+          "outside_starts": 372,
+          "outcomes": {
+            "collision": 372,
+            "success": 128
+          },
+          "success_rate_difference": 0.744,
+          "paired_bonferroni_exact_95_percent_interval": [
+            0.688800142126672,
+            0.7867833763298595
+          ]
+        },
+        "nominal": {
+          "policy_interactions": 10002432,
+          "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+          "successes": 0,
+          "episodes": 500,
+          "outside_successes": 0,
+          "outside_starts": 372,
+          "outcomes": {
+            "outside_pad": 413,
+            "hard_impact": 87
+          },
+          "median_first_contact_speed_m_s": 4.699942933474216,
+          "p95_first_contact_speed_m_s": 5.019093151988344,
+          "success_rate_difference": 1.0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            0.9825484781967784,
+            1.0
+          ]
+        }
+      },
+      "demonstration": {
+        "native": {
+          "policy_interactions": 10002432,
+          "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+          "successes": 0,
+          "episodes": 500,
+          "outside_successes": 0,
+          "outside_starts": 372,
+          "outcomes": {
+            "timeout": 500
+          },
+          "success_rate_difference": 1.0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            0.9825484781967784,
+            1.0
+          ]
+        },
+        "nominal": {
+          "policy_interactions": 10002432,
+          "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+          "successes": 0,
+          "episodes": 500,
+          "outside_successes": 0,
+          "outside_starts": 372,
+          "outcomes": {
+            "timeout": 500
+          },
+          "success_rate_difference": 1.0,
+          "paired_bonferroni_exact_95_percent_interval": [
+            0.9825484781967784,
+            1.0
+          ]
+        }
+      }
+    },
+    "holdout_fixed_braking": {
+      "fixed_braking_training_interactions": 0,
+      "fixed_braking_descent_scale": 0.5,
+      "paired_initial_observations_verified": true,
+      "groups": {
+        "native": {
+          "fixed_braking": {
+            "successes": 500,
+            "episodes": 500,
+            "one_sided_95_percent_lower": 0.9940264484836504,
+            "outside_starts": 372,
+            "outside_successes": 372,
+            "outcomes": {
+              "success": 500
+            }
+          },
+          "paired_success_difference": {
+            "success_rate_difference": 0.0,
+            "new_only": 0,
+            "control_only": 0,
+            "paired_bonferroni_exact_95_percent_interval": [
+              -0.008725760901610796,
+              0.008725760901610796
+            ]
+          },
+          "descriptive_learned_minus_fixed": {}
+        },
+        "nominal": {
+          "fixed_braking": {
+            "successes": 500,
+            "episodes": 500,
+            "one_sided_95_percent_lower": 0.9940264484836504,
+            "outside_starts": 372,
+            "outside_successes": 372,
+            "p95_first_contact_speed_m_s": 0.1218621482837876,
+            "median_settle_margin_s": 2.48,
+            "outcomes": {
+              "settled": 500
+            }
+          },
+          "paired_success_difference": {
+            "success_rate_difference": 0.0,
+            "new_only": 0,
+            "control_only": 0,
+            "paired_bonferroni_exact_95_percent_interval": [
+              -0.008725760901610796,
+              0.008725760901610796
+            ]
+          },
+          "descriptive_learned_minus_fixed": {
+            "p95_first_contact_speed_m_s": 0.05805057795074263,
+            "median_settle_margin_s": 0.08000000000000007
+          }
+        },
+        "left-35cm": {
+          "fixed_braking": {
+            "successes": 200,
+            "episodes": 200,
+            "one_sided_95_percent_lower": 0.9851329607687279,
+            "outside_starts": 161,
+            "outside_successes": 161,
+            "p95_first_contact_speed_m_s": 0.12543859228944773,
+            "median_settle_margin_s": 2.48,
+            "outcomes": {
+              "settled": 200
+            }
+          },
+          "paired_success_difference": {
+            "success_rate_difference": 0.0,
+            "new_only": 0,
+            "control_only": 0,
+            "paired_bonferroni_exact_95_percent_interval": [
+              -0.021671849652908436,
+              0.021671849652908436
+            ]
+          },
+          "descriptive_learned_minus_fixed": {
+            "p95_first_contact_speed_m_s": 0.05569533219325418,
+            "median_settle_margin_s": 0.08000000000000007
+          }
+        },
+        "right-35cm": {
+          "fixed_braking": {
+            "successes": 200,
+            "episodes": 200,
+            "one_sided_95_percent_lower": 0.9851329607687279,
+            "outside_starts": 160,
+            "outside_successes": 160,
+            "p95_first_contact_speed_m_s": 0.12556763386276493,
+            "median_settle_margin_s": 2.48,
+            "outcomes": {
+              "settled": 200
+            }
+          },
+          "paired_success_difference": {
+            "success_rate_difference": 0.0,
+            "new_only": 0,
+            "control_only": 0,
+            "paired_bonferroni_exact_95_percent_interval": [
+              -0.021671849652908436,
+              0.021671849652908436
+            ]
+          },
+          "descriptive_learned_minus_fixed": {
+            "p95_first_contact_speed_m_s": 0.05553859942330197,
+            "median_settle_margin_s": 0.10000000000000009
+          }
+        },
+        "apartment": {
+          "fixed_braking": {
+            "successes": 193,
+            "episodes": 200,
+            "one_sided_95_percent_lower": 0.9352674778631515,
+            "outside_starts": 141,
+            "outside_successes": 134,
+            "p95_first_contact_speed_m_s": 0.12140004219556556,
+            "median_settle_margin_s": 2.48,
+            "outcomes": {
+              "timeout": 6,
+              "settled": 193,
+              "obstacle": 1
+            }
+          },
+          "paired_success_difference": {
+            "success_rate_difference": 0.0,
+            "new_only": 0,
+            "control_only": 0,
+            "paired_bonferroni_exact_95_percent_interval": [
+              -0.021671849652908436,
+              0.021671849652908436
+            ]
+          },
+          "descriptive_learned_minus_fixed": {
+            "p95_first_contact_speed_m_s": 0.058380012027709025,
+            "median_settle_margin_s": 0.08000000000000007
+          }
+        }
+      },
+      "paired_contact_timing": {
+        "policy_interactions": 10002432,
+        "paired_episodes": 1600,
+        "individually_different_success_flags": 0,
+        "contact_timing_and_speed": {
+          "nominal": {
+            "paired_successful_episodes": 500,
+            "fixed_braking_softer": 500,
+            "learned_settled_earlier": 499,
+            "median_paired_learned_time_gain_s": 0.08
+          },
+          "left-35cm": {
+            "paired_successful_episodes": 200,
+            "fixed_braking_softer": 200,
+            "learned_settled_earlier": 198,
+            "median_paired_learned_time_gain_s": 0.08
+          },
+          "right-35cm": {
+            "paired_successful_episodes": 200,
+            "fixed_braking_softer": 200,
+            "learned_settled_earlier": 200,
+            "median_paired_learned_time_gain_s": 0.08
+          },
+          "apartment": {
+            "paired_successful_episodes": 193,
+            "fixed_braking_softer": 193,
+            "learned_settled_earlier": 191,
+            "median_paired_learned_time_gain_s": 0.1
+          }
+        }
+      }
+    },
+    "delivery": {
+      "report": "landing-relative-20261203/residual-formal/seed-0/final-report/FINAL.md",
+      "report_sha256": "586e4a837db55d6c2072615f2caa8903c18c050659b920bfbf98dc12a21b819e",
+      "manifest": "landing-relative-20261203/residual-formal/seed-0/final-report/delivery.json",
+      "manifest_sha256": "23f836052c68305de9c15360e8f5e01fbbc39b420033d6bcfcd0f6b56a4182db"
+    }
+  },
+  "local_ppo_development_comparison": {
+    "paired_initial_obs_verified": true,
+    "seeds_inclusive": [
+      51100,
+      51199
+    ],
+    "controls": {
+      "original": {
+        "native": {
+          "agent_steps": 10002432,
+          "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+          "episodes": 100,
+          "successes": 27,
+          "outcomes": {
+            "collision": 73,
+            "success": 27
+          },
+          "evaluation_interactions": 4355
+        },
+        "contact": {
+          "agent_steps": 10002432,
+          "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0",
+          "episodes": 100,
+          "successes": 0,
+          "outcomes": {
+            "outside_pad": 88,
+            "hard_impact": 12
+          },
+          "evaluation_interactions": 4371
+        }
+      },
+      "improved": {
+        "native": {
+          "agent_steps": 10002432,
+          "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+          "episodes": 100,
+          "successes": 0,
+          "outcomes": {
+            "timeout": 100
+          },
+          "evaluation_interactions": 25600
+        },
+        "contact": {
+          "agent_steps": 10002432,
+          "checkpoint_sha256": "37367f015344c8de9b1afc761803c3478e468c79bc89736b6e3f214e67f060fb",
+          "episodes": 100,
+          "successes": 0,
+          "outcomes": {
+            "timeout": 100
+          },
+          "evaluation_interactions": 25600
+        }
+      }
+    }
+  },
+  "paired_ppo_development_curves": {
+    "seeds_inclusive": [
+      51100,
+      51199
+    ],
+    "episodes_per_condition": 100,
+    "training_interactions": [
+      0,
+      2506752,
+      5001216,
+      10002432
+    ],
+    "success_counts_by_rule": {
+      "original": {
+        "native": [
+          0,
+          27,
+          27,
+          27
+        ],
+        "nominal": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "improved": {
+        "native": [
+          6,
+          0,
+          0,
+          0
+        ],
+        "nominal": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "original_native_success_flags_equal_at_all_stages_after_2506752": true,
+    "demonstration_initialization_contact_outcomes": {
+      "timeout": 8,
+      "outside_pad": 84,
+      "hard_impact": 8
+    },
+    "original_final_native_start_regions": {
+      "inside_starts": 27,
+      "inside_successes": 27,
+      "outside_starts": 73,
+      "outside_successes": 0,
+      "max_terminal_horizontal_displacement_m": 1.9185245037078857e-07,
+      "terminal_altitude_m_min_median_max": [
+        0.00036917440593242645,
+        0.06768383085727692,
+        0.14896348118782043
+      ],
+      "native_outcomes": {
+        "collision": 73,
+        "success": 27
+      },
+      "checkpoint_sha256": "2848bcc90a1d357e23689606a381153881008679b08b6d8d4128ee1070c30be0"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "training_seed": 0,
+  "agents": 48,
+  "steps_per_agent_per_rollout": 256,
+  "nominal_agent_steps": 10000000,
+  "post_update_checkpoints": [0, 2506752, 5001216, 10002432],
+  "figure7": {
+    "source": "https://arxiv.org/html/2407.14783v4/fig/train_curve.png",
+    "sha256": "2c89a20c13384bec5e2367501782b7d3c368749b1b372360f12fecd2277b8e22",
+    "windows": [[2400000, 2600000], [9000000, 10000000]],
+    "max_shortfall": 0.1
+  },
+  "development_seeds_inclusive": [1000, 1099],
+  "holdout_seeds_inclusive": [20000, 20099],
+  "policy_device": "cpu",
+  "deterministic": true,
+  "max_episode_steps": 256,
+  "low_speed": {
+    "center_xy_m": [2.0, 0.0],
+    "half_width_m_exclusive": 0.25,
+    "max_z_m_inclusive": 0.15,
+    "max_speed_m_per_s_inclusive": 0.3,
+    "min_holdout_successes": 80
+  }
+}
