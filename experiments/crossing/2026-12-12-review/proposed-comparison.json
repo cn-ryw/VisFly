@@ -1,0 +1,80 @@
+{
+  "status": "plan_only_not_run",
+  "source_commit": "ad13868fc712e240fd54fabf39bbcfe235d4ef63",
+  "previous_protocol_sha256": "f692b4190ea49aa4f681af9e709ac4a4359c500b6ca07fc1cbb54ef15468f150",
+  "training_arms": {
+    "control": "Original PPO and termination, original joint start distribution conditioned on every pair center distance >= 0.20 m.",
+    "peer": "Identical to control, with additional team termination when any pair center distance falls below 0.20 m anywhere on the measured physics substep chords. Peer collision takes priority over same-step success/time limit."
+  },
+  "train_seed": 43,
+  "continuous": true,
+  "warm_start": false,
+  "parallel_scenes_per_arm": 24,
+  "agents_per_scene": 3,
+  "control_steps_per_rollout": 256,
+  "nominal_agent_interactions_per_arm": 10000000,
+  "actual_agent_interactions_per_arm": 10008576,
+  "checkpoints": [
+    0,
+    1013760,
+    5013504,
+    10008576
+  ],
+  "development": [
+    1000,
+    1099
+  ],
+  "new_holdout": [
+    61000,
+    61099
+  ],
+  "historical_review_only": [
+    [
+      20000,
+      20099
+    ],
+    [
+      30000,
+      30099
+    ]
+  ],
+  "references_to_rescore": [
+    {
+      "arm": "baseline",
+      "step": 10008576,
+      "sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303"
+    },
+    {
+      "arm": "control",
+      "step": 10008576,
+      "sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123"
+    },
+    {
+      "arm": "peer",
+      "step": 10008576,
+      "sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85"
+    }
+  ],
+  "primary": "Within seed 43 compare peer minus control for final strict team successes. Fewer first peer contacts is the paired safety endpoint. Compare the historical baseline on these same starts.",
+  "secondary": "Development-selected checkpoints per previous protocol. Evaluate each distinct checkpoint once per test seed. Rescore both resumed seed 42 finals on the same starts in an isolated comparison.",
+  "conditional_replication": {
+    "train_seed": 42,
+    "continuous": true,
+    "fresh_holdout": [
+      62000,
+      62099
+    ],
+    "trigger": "For either seed 43 continuous or seed 42 resumed on 61000-61099, peer minus control strict successes <= 0 OR first peer contacts >= 0.",
+    "comparison": "Evaluate all three reference weights and continuous finals for seeds 42 and 43 on 62000-62099. Compare within each seed before comparing across seeds."
+  },
+  "forward_diagnostic": {
+    "sections_x_m": [
+      4,
+      6,
+      8
+    ],
+    "primary_section_m": 6,
+    "first_forward_crossing_only": true,
+    "missing": "Record a missing section and reason. Never extrapolate after a termination."
+  }
+}
