@@ -20,6 +20,8 @@ from paper_runtime import array_sha, close_env, load_example, sha, write_json
 
 
 class TrainingRecord(BaseCallback):
+    expected_seed = 42
+
     def __init__(self, directory, budget, team_file, curve_file):
         super().__init__()
         self.directory = directory
@@ -46,7 +48,7 @@ class TrainingRecord(BaseCallback):
         env = self.model.env
         d = env.envs.dynamics
         assert self.model.n_steps == 256 and self.model.batch_size == 768 and self.model.n_epochs == 10
-        assert env.num_agent_per_scene == 3 and env.max_episode_steps == 256 and self.model.seed == 42
+        assert env.num_agent_per_scene == 3 and env.max_episode_steps == 256 and self.model.seed == self.expected_seed
         assert d.ctrl_dt == .02 and d.dt == .0025 and d._interval_steps == 8
         obs = self.model._last_obs
         write_json(self.directory / "effective.json", {

@@ -107,8 +107,8 @@ def final_parity(directory, steps):
                 entire_archives_identical=fixed["archive_sha256"] == official["archive_sha256"])
 
 
-def checkpoint(layout, steps):
-    record = weights(layout, steps)
+def checkpoint(layout, steps, expected_seed=42):
+    record = weights(layout, steps, expected_seed)
     path = layout / f"train/PPO_{steps}.zip"
     with ZipFile(path) as archive:
         optimizer = torch.load(BytesIO(archive.read("policy.optimizer.pth")), map_location="cpu", weights_only=True)
@@ -247,7 +247,7 @@ def verify_arm(run, arm, protocol):
     with TemporaryDirectory() as temporary:
         layout = Path(temporary)
         (layout / "train").symlink_to(directory, target_is_directory=True)
-        checked_weights = [checkpoint(layout, n) for n in steps]
+        checked_weights = [checkpoint(layout, n, protocol["train_seed"]) for n in steps]
         records = training_records(directory)
         totals = read(directory / "safety-complete.json")
         restart = None

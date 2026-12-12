@@ -18,7 +18,7 @@ def read(p):
     return json.loads(p.read_text())
 
 
-def weights(run, steps):
+def weights(run, steps, expected_seed=42):
     path=run/f"train/PPO_{steps}.zip"
     meta=read(path.with_suffix(".json"))
     assert sha(path)==meta["sha256"] and meta["agent_steps"]==steps
@@ -28,7 +28,7 @@ def weights(run, steps):
         opt=torch.load(BytesIO(z.read("policy.optimizer.pth")),map_location="cpu")["state"]
         params=torch.load(BytesIO(z.read("policy.pth")),map_location="cpu")
     assert all(torch.isfinite(t).all().item() for t in params.values())
-    assert (info["n_steps"],info["n_envs"],info["batch_size"],info["n_epochs"],info["seed"])==(256,72,768,10,42)
+    assert (info["n_steps"],info["n_envs"],info["batch_size"],info["n_epochs"],info["seed"])==(256,72,768,10,expected_seed)
     assert info["num_timesteps"]==steps and info["_n_updates"]==steps//18432*10
     assert {int(s["step"]) for s in opt.values()}==({steps//18432*240} if steps else set())
     return dict(agent_steps=steps,sha256=meta["sha256"],gradient_epochs=info["_n_updates"],

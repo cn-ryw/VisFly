@@ -14,6 +14,16 @@ from paper_runtime import sha, write_json
 from peer_env import install, team_minimum
 
 
+def configure_seed(rl, seed):
+    constructor = rl.MultiNavigationEnv
+    rl.training_params["seed"] = seed
+
+    def seeded_env(**kwargs):
+        return constructor(seed=seed, **kwargs)
+
+    rl.MultiNavigationEnv = seeded_env
+
+
 class SafetyRecord(train_paper.TrainingRecord):
     def _on_training_start(self):
         super()._on_training_start()
@@ -23,9 +33,10 @@ class SafetyRecord(train_paper.TrainingRecord):
         self.safety_log = csv.writer(self.safety_file, lineterminator="\n")
         self.safety_log.writerow(["agent_steps", "accepted_teams", "rejected_teams", "min_accepted_m", "peer_terminals"])
         env = self.model.env
+        assert env.envs.seed == self.expected_seed
         minima = team_minimum(env.position.detach().cpu().numpy().reshape(-1, 3, 3))
         assert np.all(minima >= .20)
-        write_json(self.directory / "condition.json", dict(terminate=bool(env.peer_termination),
+        write_json(self.directory / "condition.json", dict(environment_seed=env.envs.seed, terminate=bool(env.peer_termination),
                    safe_start_minimum_m=.20, initial_team_minimum_m=minima.tolist(), initial_reset_stats=env.spawn_stats(),
                    policy_source="original examples/crossing/rl.py", protocol_sha256=sha(self.protocol)))
 
@@ -78,9 +89,11 @@ def main():
     def load_arm(directory):
         rl = original_loader(directory)
         install(rl, terminate=args.arm == "peer")
+        configure_seed(rl, SafetyRecord.expected_seed)
         return rl
 
     SafetyRecord.protocol = run / "setup/protocol.json"
+    SafetyRecord.expected_seed = json.loads(SafetyRecord.protocol.read_text())["train_seed"]
     train_paper.load_example = load_arm
     train_paper.TrainingRecord = SafetyRecord
     sys.argv = [sys.argv[0], str(run), str(out), "--scenes", str(args.scenes), "--budget", str(args.budget)]
