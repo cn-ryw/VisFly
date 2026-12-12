@@ -22,7 +22,7 @@ PACKAGE = "http://schemas.openxmlformats.org/package/2006/relationships"
 TYPES = "http://schemas.openxmlformats.org/package/2006/content-types"
 WB, REL, CT = "xl/workbook.xml", "xl/_rels/workbook.xml.rels", "[Content_Types].xml"
 EXECUTION = {"success": "执行通过", "collision": "执行碰撞", "timeout": "执行超时"}
-WIDTHS = [19, 16, 15, 23, 12, 13, 13, 13, 13, 16, 17, 18, 18, 20, 17, 20, 17]
+WIDTHS = [23, 19, 17, 25, 21, 18, 16, 21, 19, 19, 20, 20, 22, 24, 24, 22, 21]
 
 
 def add_panel(book, run, spec, best, cohorts):
@@ -32,18 +32,23 @@ def add_panel(book, run, spec, best, cohorts):
     sheet.freeze_panes = "D5"
     for index, width in enumerate(WIDTHS, 1):
         sheet.column_dimensions[get_column_letter(index)].width = width
-    line = 0
-
-    def row(values, style="A2", height=21, merge=False):
-        nonlocal line
-        line += 1
+    rows, checks, episode_count = panel_rows(run, spec, best, cohorts)
+    for line, (values, style, height, merge) in enumerate(rows, 1):
         if merge:
             sheet.merge_cells(start_row=line, start_column=1, end_row=line, end_column=len(WIDTHS))
         for col, value in enumerate(values, 1):
             cell = sheet.cell(line, col, value)
             cell._style = template[style]._style
         sheet.row_dimensions[line].height = height
-        return line
+    return checks, episode_count
+
+
+def panel_rows(run, spec, best, cohorts):
+    rows = []
+
+    def row(values, style="A2", height=21, merge=False):
+        rows.append((values, style, height, merge))
+        return len(rows)
 
     final = spec["checkpoints"][-1]
     ref = spec["evaluation"]["reference"]
@@ -77,7 +82,12 @@ def add_panel(book, run, spec, best, cohorts):
             raise ValueError(f"Invalid training reset or termination evidence for {arm}")
         row([ARM[arm], final, stats["accepted_teams"], stats["rejected_teams"], round(stats["min_accepted_m"]*100, 8),
              stats["peer_terminals"] if stats["terminate"] else "未启用"])
-    row(["训练起点汇总和逐次累计记录见 train/{control,peer}/safety-complete.json、resets.csv。候选队形若有任意两机的中心距低于 20 cm，整队重新抽样。"], merge=True)
+    resumed = (run / "train/peer/cold-resume.json").exists()
+    folder = "verified/" if resumed else ""
+    if resumed:
+        starts = [read_json(run / "train" / arm / "cold-resume.json")["prefix_agent_steps"] for arm in ARMS]
+        row([f"关机后分段续训。对照组从 {starts[0]:,} 次交互恢复，机间终止组从 {starts[1]:,} 次恢复，均保留策略和 Adam，并重建 24 个场景。"], merge=True)
+    row([f"起点累计记录见 train/{{control,peer}}/{folder}resets.csv。若有任意两机中心距低于 20 cm，整队重新抽样。"], merge=True)
     row(["同种子配对  |  各格计数相加等于该评估集的团队数"], "A1", 30, True)
     row(["评估集", "对照组交互", "机间终止组交互", "比较用途", "两组均通过", "仅对照通过", "仅机间终止组通过", "两组均未通过"], "A4", 35)
     for split in SPLIT:
@@ -94,7 +104,7 @@ def add_panel(book, run, spec, best, cohorts):
             row([SPLIT[split], a, b, name, *paired_counts(cohorts[split, "control", a], cohorts[split, "peer", b])])
     row(["证据目录与权重  |  相对路径均相对于下行的实验目录"], "A1", 30, True)
     row([str(run)], merge=True)
-    row(["训练曲线位于 train/control/training.csv、train/peer/training.csv。选模使用 selection.json，协议与验收口径见 setup/protocol.json。"], merge=True)
+    row([f"训练曲线位于 train/{{control,peer}}/{folder}training.csv。选模使用 selection.json，协议与验收口径见 setup/protocol.json。"], merge=True)
     for (split, arm, step), cohort in cohorts.items():
         s = cohort.summary
         row([f"{SPLIT[split]} · {ARM[arm]} · {step:,} 条交互    {cohort.folder.relative_to(run)}    （summary.json / episodes.csv / seed_*.npz）"], merge=True)
@@ -110,9 +120,8 @@ def add_panel(book, run, spec, best, cohorts):
                  episode["peer_first"], episode["common_peer_stop"], episode["first_control_step"], episode["first_substep"],
                  round(100*episode["initial_min_peer_m"], 4), round(100*episode["min_peer_center_m"], 4),
                  round(100*episode["min_wall_surface_clearance_m"], 4), episode["first_objects"] or "无"])
-            sheet.merge_cells(start_row=line, start_column=15, end_row=line, end_column=17)
             count_episodes += 1
-    return checks, count_episodes
+    return rows, checks, count_episodes
 
 
 def sheet_part(archive, sheet_element):

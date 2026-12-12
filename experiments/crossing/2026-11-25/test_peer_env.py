@@ -1,6 +1,7 @@
 """Geometry tests and opt-in tests against the November 23 pinned garage/renderer."""
 import os
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -93,6 +94,7 @@ class GeometryTests(unittest.TestCase):
 class GarageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "2026-11-23"))
         from paper_runtime import load_example
         cls.rl = load_example(Path(os.environ["VISFLY_PAPER_RUN"]).resolve())
 

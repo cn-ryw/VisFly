@@ -1,0 +1,154 @@
+{
+  "control": {
+    "first_obs": {
+      "state": {
+        "shape": [
+          72,
+          13
+        ],
+        "sha256": "e78a63afefc4e2b3fedd792e9c57da2788d00a80da97194a3a557a46efe9e241"
+      },
+      "depth": {
+        "shape": [
+          72,
+          1,
+          64,
+          64
+        ],
+        "sha256": "b719b18d7b74275f742ae4dd8ab37063969f1be7b3de50cc229f5cd7170e5ed1"
+      },
+      "target": {
+        "shape": [
+          72,
+          3
+        ],
+        "sha256": "2f784a3a1a19288631cad0e14dd1b844cadb57866738eeb09ad4c776872064c8"
+      },
+      "swarm": {
+        "shape": [
+          72,
+          2,
+          13
+        ],
+        "sha256": "aac946464e7ffe107156539af9f801f10a1635676ae0710ebead99b07ae0d963"
+      }
+    },
+    "verified_weight": {
+      "agent_steps": 3225600,
+      "sha256": "172ce65ff754ed390c2f1798744b6fea4d3dae5ec168feb09a37616322fcadd5",
+      "gradient_epochs": 1750,
+      "adam_updates_per_parameter": 42000,
+      "optimizer_parameter_groups_with_state": 33,
+      "elapsed_seconds": 2984.0,
+      "adam_parameters": 33,
+      "finite_adam_moment_pairs": 33
+    },
+    "counters": {
+      "native_success_samples": 175,
+      "raw_reward_samples": 175,
+      "team_events": 18436,
+      "successful_teams": 13809
+    },
+    "safety": {
+      "accepted_teams": 18532,
+      "rejected_teams": 813,
+      "peer_terminals": 0,
+      "min_accepted_m": 0.2002989278482757,
+      "terminate": false,
+      "initial_reset_teams": 96,
+      "matched_team_events": 18436,
+      "peer_pair_counts": {},
+      "control_peer_events_meaning": "Counts enabled peer terminations only; in-flight contacts require paired evaluation."
+    },
+    "restart": {
+      "step": 2764800,
+      "initial_reset_stats": {
+        "accepted_teams": 48,
+        "rejected_teams": 3,
+        "min_accepted_m": 0.23242442669441024
+      },
+      "sha256": "32e4fced98b19b13334c46e4226df794b8c201c38061c4457887520194026899",
+      "discarded_tail": 202752,
+      "continuation_seed": 42,
+      "mode": "cold_resume_fresh_episodes_and_rng"
+    }
+  },
+  "peer": {
+    "first_obs": {
+      "state": {
+        "shape": [
+          72,
+          13
+        ],
+        "sha256": "e78a63afefc4e2b3fedd792e9c57da2788d00a80da97194a3a557a46efe9e241"
+      },
+      "depth": {
+        "shape": [
+          72,
+          1,
+          64,
+          64
+        ],
+        "sha256": "b719b18d7b74275f742ae4dd8ab37063969f1be7b3de50cc229f5cd7170e5ed1"
+      },
+      "target": {
+        "shape": [
+          72,
+          3
+        ],
+        "sha256": "2f784a3a1a19288631cad0e14dd1b844cadb57866738eeb09ad4c776872064c8"
+      },
+      "swarm": {
+        "shape": [
+          72,
+          2,
+          13
+        ],
+        "sha256": "aac946464e7ffe107156539af9f801f10a1635676ae0710ebead99b07ae0d963"
+      }
+    },
+    "verified_weight": {
+      "agent_steps": 2764800,
+      "sha256": "dcd8d2c26c5df78b756f1ee0cc7dc330afdeb3b75aa95534eeadfa9261d39541",
+      "gradient_epochs": 1500,
+      "adam_updates_per_parameter": 36000,
+      "optimizer_parameter_groups_with_state": 33,
+      "elapsed_seconds": 2598.293,
+      "adam_parameters": 33,
+      "finite_adam_moment_pairs": 33
+    },
+    "counters": {
+      "native_success_samples": 150,
+      "raw_reward_samples": 150,
+      "team_events": 15509,
+      "successful_teams": 10012
+    },
+    "safety": {
+      "accepted_teams": 15605,
+      "rejected_teams": 750,
+      "peer_terminals": 1365,
+      "min_accepted_m": 0.20017683030564104,
+      "terminate": true,
+      "initial_reset_teams": 96,
+      "matched_team_events": 15509,
+      "peer_pair_counts": {
+        "1-2": 434,
+        "1-3": 491,
+        "2-3": 440
+      },
+      "control_peer_events_meaning": "Counts enabled peer terminations only; in-flight contacts require paired evaluation."
+    },
+    "restart": {
+      "step": 2304000,
+      "initial_reset_stats": {
+        "accepted_teams": 48,
+        "rejected_teams": 3,
+        "min_accepted_m": 0.23242442669441024
+      },
+      "sha256": "a7f578acd07b77c77827a32b1d89ad2540149010855597f2fbb405393103c200",
+      "discarded_tail": 442368,
+      "continuation_seed": 42,
+      "mode": "cold_resume_fresh_episodes_and_rng"
+    }
+  }
+}

@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from resume_records import training_records
 
 ARMS = ("control", "peer")
 ARM = {"baseline": "历史末权重", "control": "对照组", "peer": "机间终止组"}
@@ -17,7 +18,8 @@ SPLIT = {"development": "开发集", "holdout": "留出集"}
 OUTCOME = {"success": "安全穿缝", "collision": "碰撞", "timeout": "超时",
            "bypass": "绕行", "incomplete": "未完成"}
 COLOR = {"baseline": "#59646c", "control": "#186296", "peer": "#ab4923"}
-DRONE_COLORS = ("#b53b3b", "#19845e", "#3068a3")
+DRONE_COLORS = ("#c64c08", "#008466", "#1466ad")
+DRONE_LINES = ("-", "--", "-.")
 CONTACT_M = 0.20
 SUBSTEP_S = 0.0025
 
@@ -145,11 +147,21 @@ def configure_plot():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager
+    fonts = Path.home() / ".local/share/fonts/ResearchFonts"
+    for stem in ("NotoSansCJKsc", "SourceHanSansCN"):
+        regular, medium = [fonts / f"{stem}-{w}.otf" for w in ("Regular", "Medium")]
+        if regular.exists() and medium.exists():
+            font_manager.fontManager.addfont(str(regular))
+            font_manager.fontManager.addfont(str(medium))
+            break
     names = {font.name for font in font_manager.fontManager.ttflist}
-    family = next((name for name in ("Noto Sans CJK SC", "Noto Sans CJK JP", "AR PL UMing CN") if name in names), None)
+    family = next((name for name in ("Noto Sans CJK SC", "Source Han Sans CN", "Microsoft YaHei") if name in names), None)
     if family is None:
-        raise RuntimeError("Install a CJK font such as fonts-noto-cjk before rendering the Chinese figures")
-    plt.rcParams.update({"font.family": family, "font.size": 10, "axes.unicode_minus": False,
+        raise RuntimeError("Install Simplified Chinese Noto Sans CJK SC Regular and Medium fonts")
+    families = ["Arial", family, "DejaVu Sans"] if "Arial" in names else [family, "DejaVu Sans"]
+    plt.rcParams.update({"font.family": families, "font.size": 10, "axes.unicode_minus": True,
+                         "axes.titleweight": "medium", "figure.titleweight": "medium", "svg.fonttype": "none",
+                         "mathtext.fontset": "stix", "pdf.fonttype": 3,
                          "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": "white"})
     return plt
 
@@ -178,11 +190,14 @@ def comparison_figure(run, spec, best, cohorts, output):
         ax.set_yticks(range(0, 101, 25))
         ax.set_ylabel("团队占比（%）")
     for arm in ARMS:
-        training = csv_rows(run / "train" / arm / "training.csv")
+        training = csv_rows(training_records(run / "train" / arm) / "training.csv")
         if not training or int(training[-1]["agent_steps"]) != final:
             raise ValueError(f"Final training curve missing for {arm}")
         native.plot([int(x["agent_steps"])/1e6 for x in training], [float(x["teams_last100"])*100 for x in training],
-                    color=COLOR[arm], label=ARM[arm], lw=1.45, alpha=.87)
+                    color=COLOR[arm], label=ARM[arm], lw=1.45, ls="-" if arm == "control" else "--", alpha=.87)
+        boundary = run / "train" / arm / "cold-resume.json"
+        if boundary.exists():
+            native.axvline(read_json(boundary)["prefix_agent_steps"]/1e6, color=COLOR[arm], lw=1, ls=":")
     native.legend(frameon=False, fontsize=9, loc="lower right")
     for ax, key in ((devpass, "strict_successes"), (devpeer, "peer_first")):
         for arm in ARMS:
@@ -218,14 +233,17 @@ def comparison_figure(run, spec, best, cohorts, output):
         heldax.bar(i+.16, peer_pct, width=.31, color="white", edgecolor=COLOR[arm], hatch="///")
         heldax.text(i+.16, peer_pct+1.5, str(s["peer_first"]), ha="center", fontsize=9)
         heldax.text(i-.16, max(2, pct-8), str(s["strict_successes"]), color="white" if pct >= 12 else COLOR[arm],
-                    ha="center", fontsize=9, weight="bold")
+                    ha="center", fontsize=9, weight="medium")
     heldax.set_xticks(xs, [label(arm, step) for arm, step, _ in hold], fontsize=8.5)
     minimum = {split: 100*min(c.summary["minimum_start_m"] for (name, _, _), c in cohorts.items() if name == split)
                for split in SPLIT}
     fig.text(.075, .077, f"统一评估实测最小起点间距为开发集 {minimum['development']:.2f} cm、留出集 {minimum['holdout']:.2f} cm。", fontsize=9.5)
-    fig.text(.075, .049, "训练曲线按各组训练环境的终止规则计数。开发集与留出集使用统一终止及子步几何验收。0 步策略只评估一次。", fontsize=9.5)
+    note = "训练图同色竖虚线标出关机续训位置。" if (run / "train/peer/cold-resume.json").exists() else ""
+    fig.text(.075, .049, note + "训练曲线按各组终止规则计数。开发集与留出集统一验收。0 步策略只评估一次。", fontsize=9.5)
     fig.text(.075, .022, "留出图实心柱为严格安全穿缝（误差线为 Wilson 95% 区间），斜纹柱为首次机间接触。末权重同时入选时只展示一次。", fontsize=9.5)
-    fig.savefig(output, dpi=170)
+    fig.savefig(output, dpi=300)
+    fig.savefig(output.with_suffix(".svg"))
+    fig.savefig(output.with_suffix(".pdf"))
     plt.close(fig)
 
 
@@ -289,7 +307,7 @@ def case_figure(run, control, peer, output, metadata):
     y_max = max(1.25, all_xy[:, 1].max()+.28)
     fig = plt.figure(figsize=(14, 9.0))
     fig.suptitle(f"同一起点的两次推理  ·  开发种子 {seed}", x=.075, y=.98, ha="left", fontsize=21)
-    fig.text(.075, .922, f"两组均使用 {control.summary['agent_steps']:,} 条交互的末权重。初始最近中心距 {data['control'][1][0]*100:.1f} cm。", fontsize=11)
+    fig.text(.075, .922, f"两组均使用 {control.summary['agent_steps']:,} 条交互的检查点。初始最近中心距 {data['control'][1][0]*100:.1f} cm。", fontsize=11)
     grids = fig.add_gridspec(2, 2, height_ratios=[1.03, 1.42], left=.075, right=.974, bottom=.15, top=.85, wspace=.16, hspace=.45)
     distance = fig.add_subplot(grids[1, :])
     info = {"split": control.summary["split"], "seed": seed, "agent_steps": control.summary["agent_steps"],
@@ -308,7 +326,7 @@ def case_figure(run, control, peer, output, metadata):
         ax.axvline(10, color="#757f84", ls=":", lw=1.2)
         for i, color in enumerate(DRONE_COLORS):
             xy = xyz[:, i, :2]
-            ax.plot(xy[:, 0], xy[:, 1], color=color, lw=1.7)
+            ax.plot(xy[:, 0], xy[:, 1], color=color, lw=1.7, ls=DRONE_LINES[i])
             ax.scatter(*xy[0], s=30, marker="s", edgecolor=color, facecolor="white", zorder=4)
             ax.scatter(*xy[-1], s=29, marker="o", color=color, zorder=4)
         time = np.arange(len(curve))*SUBSTEP_S
@@ -333,12 +351,15 @@ def case_figure(run, control, peer, output, metadata):
     distance.set(xlabel="仿真时间（s）", ylabel="三对中最小中心距（cm）", title="三维机间距离随时间的变化")
     distance.grid(axis="y", color="#dde2e5")
     distance.legend(loc="best", frameon=False, fontsize=10)
-    legend = [Line2D([], [], color=c, lw=2, label=f"{i} 号机") for i, c in enumerate(DRONE_COLORS, 1)]
+    legend = [Line2D([], [], color=c, lw=2, ls=DRONE_LINES[i-1], label=f"{i} 号机")
+              for i, c in enumerate(DRONE_COLORS, 1)]
     fig.legend(handles=legend, loc="center right", bbox_to_anchor=(.975, .93), ncol=3, frameon=False)
     note = "叉号标在首次接触子步的终点。" if contacts else ""
     fig.text(.075, .075, f"俯视图中空方块为起点，实心圆为末点，灰实线为墙体在缝口平面的截线，竖虚线为 x = 10 m。{note}", fontsize=9.5)
     fig.text(.075, .044, "距离曲线逐个 2.5 ms 物理子步计算两机同时运动的最近距离，画在子步终点。各条曲线到本组回合结束为止。", fontsize=9.5)
-    fig.savefig(output, dpi=170)
+    fig.savefig(output, dpi=300)
+    fig.savefig(output.with_suffix(".svg"))
+    fig.savefig(output.with_suffix(".pdf"))
     plt.close(fig)
     metadata.write_text(json.dumps(info, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -358,8 +379,8 @@ def main():
         staging = Path(pending)
         comparison_figure(run, spec, best, cohorts, staging / "comparison.png")
         case_figure(run, control, peer, staging / "paired-case.png", staging / "paired-case.json")
-        for name in ("comparison.png", "paired-case.png", "paired-case.json"):
-            (staging / name).replace(output / name)
+        for path in staging.iterdir():
+            path.replace(output / path.name)
     print(f"{output} · {len(cohorts)} 组评估，配对示例种子 {choose_case(control, peer)}")
 
 

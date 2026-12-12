@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import shutil
 
+from resume_records import training_records
+
 
 def read(path):
     return json.loads(path.read_text())
@@ -82,7 +84,7 @@ def export(run, dest):
         shutil.copyfile(run / "setup/source-parity.json", dest / "source-parity.json")
     for arm in ("control", "peer"):
         for table in ("training", "resets"):
-            csv_write(dest / f"{arm}-{table}.csv", csv_records(run / "train" / arm / f"{table}.csv"))
+            csv_write(dest / f"{arm}-{table}.csv", csv_records(training_records(run / "train" / arm) / f"{table}.csv"))
     proof = dict(protocol_sha256=digest(protocol), evaluation=done, total_episodes=len(episodes),
                  distinct_development_starts=len(dev_states), distinct_holdout_starts=len(test_states),
                  overlapping_development_holdout_starts=len(dev_states & test_states), cohorts=cohorts)

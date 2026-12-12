@@ -18,6 +18,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "2026-11-23"))
 from paper_runtime import array_sha, sha, write_json
 from verify_run import read, training, weights
+from resume_records import csv_rows, join_records, training_records
 
 
 ARMS = ("control", "peer")
@@ -125,7 +126,7 @@ def checkpoint(layout, steps):
     return {**record, "adam_parameters": len(parameter_ids), "finite_adam_moment_pairs": len(state)}
 
 
-def safety_events(directory, curves, condition, safety):
+def safety_events(directory, curves, condition, safety, restart=None):
     terminate = condition["terminate"]
     initial = condition["initial_reset_stats"]
     check(initial["accepted_teams"] == 2 * SCENES, f"{directory}: expected a constructor and an initial reset")
@@ -154,6 +155,16 @@ def safety_events(directory, curves, condition, safety):
     event = next(events, None)
     for rollout, (curve, reset) in enumerate(zip(curves, reset_rows), 1):
         end = rollout * ROLLOUT_SIZE
+        if restart and end - ROLLOUT_SIZE == restart["step"]:
+            # A fresh simulator was created at this boundary. Its two sets of
+            # 24 resets include constructor poses, not completed training episodes.
+            last_end = [restart["step"]] * SCENES
+            extra = restart["initial_reset_stats"]
+            check(extra["accepted_teams"] == 2 * SCENES and extra["min_accepted_m"] >= MINIMUM_M,
+                  f"{directory}: invalid restart poses")
+            starts += extra["accepted_teams"]
+            rejections += extra["rejected_teams"]
+            minimum = min(minimum, extra["min_accepted_m"])
         check(end == int(curve["agent_steps"]) == int(reset["agent_steps"]) and int(curve["rollout"]) == rollout,
               f"{directory}: unexpected rollout boundary at {end}")
         while event is not None and event["agent_steps"] <= end:
@@ -188,6 +199,37 @@ def safety_events(directory, curves, condition, safety):
                 control_peer_events_meaning="Counts enabled peer terminations only; in-flight contacts require paired evaluation.")
 
 
+def check_resume(directory, segment, records, complete, safety):
+    from cold_resume_training import snapshot
+    run = directory.parents[1]
+    info = join_records(directory, segment, records, complete["agent_steps"])
+    original = snapshot(run, directory.name, Path(info["snapshot"]).parents[1])
+    check(info == dict(original, segment=str(segment)), f"{directory}: resume metadata differs from saved state")
+    before, after = [read(path / "effective.json") for path in (directory, segment)]
+    for key in ("observations", "initial_optimizer_entries"):
+        before.pop(key)
+    check(after["initial_optimizer_entries"] == 33 and all(after[k] == v for k, v in before.items()),
+          f"{directory}: model or PPO configuration changed after resume")
+    initial, resumed = [read(path / "condition.json") for path in (directory, segment)]
+    check(all(initial[key] == resumed[key] for key in ("terminate", "protocol_sha256", "safe_start_minimum_m"))
+          and len(resumed["initial_team_minimum_m"]) == SCENES
+          and min(resumed["initial_team_minimum_m"]) >= MINIMUM_M, f"{directory}: invalid resume condition")
+    restart = dict(step=info["prefix_agent_steps"], initial_reset_stats=resumed["initial_reset_stats"],
+                   sha256=info["checkpoint_sha256"], discarded_tail=info["abandoned_collected_steps_after_checkpoint"],
+                   continuation_seed=info["continuation_seed"], mode=info["mode"])
+    with TemporaryDirectory() as temporary:
+        layout = Path(temporary)
+        (layout / "train").symlink_to(records.resolve(), target_is_directory=True)
+        checked = training(layout, complete)
+    curves = csv_rows(records / "training.csv")
+    if safety is None:
+        row = csv_rows(records / "resets.csv")[-1]
+        safety = {key: int(row[key]) for key in ("accepted_teams", "rejected_teams", "peer_terminals")}
+        safety.update(min_accepted_m=float(row["min_accepted_m"]), terminate=initial["terminate"])
+    stats = safety_events(records, curves, initial, safety, restart)
+    return checked, stats, restart
+
+
 def verify_arm(run, arm, protocol):
     directory = run / "train" / arm
     complete = read(directory / "complete.json")
@@ -206,11 +248,16 @@ def verify_arm(run, arm, protocol):
         layout = Path(temporary)
         (layout / "train").symlink_to(directory, target_is_directory=True)
         checked_weights = [checkpoint(layout, n) for n in steps]
-        checked_curves = training(layout, complete)
-    with (directory / "training.csv").open() as stream:
-        curves = list(csv.DictReader(stream))
-    safety = safety_events(directory, curves, condition, read(directory / "safety-complete.json"))
-    return dict(rollouts=ROLLOUTS, checkpoints=checked_weights, tensorboard_and_team_events=checked_curves,
+        records = training_records(directory)
+        totals = read(directory / "safety-complete.json")
+        restart = None
+        if records == directory:
+            checked_curves = training(layout, complete)
+            safety = safety_events(directory, csv_rows(directory / "training.csv"), condition, totals)
+        else:
+            segment = Path(read(directory / "cold-resume.json")["segment"])
+            checked_curves, safety, restart = check_resume(directory, segment, records, complete, totals)
+    return dict(rollouts=ROLLOUTS, restart=restart, checkpoints=checked_weights, tensorboard_and_team_events=checked_curves,
                 starts_and_peer_terminations=safety, final_parity=final_parity(directory, steps[-1]))
 
 
