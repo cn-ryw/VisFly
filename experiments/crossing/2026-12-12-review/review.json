@@ -1,0 +1,304 @@
+{
+  "diff_ppo_overlap": {
+    "first": 30000,
+    "last": 30099,
+    "baseline_sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303",
+    "protocol_sha256": "f692b4190ea49aa4f681af9e709ac4a4359c500b6ca07fc1cbb54ef15468f150",
+    "matches": {
+      "initial_observations_sha256": 100,
+      "trajectory_sha256": 100,
+      "depth_sha256": 100,
+      "actions_sha256": 100,
+      "outcome": 100,
+      "npz_bytes": 100
+    }
+  },
+  "development_floor_cases": [
+    {
+      "seed": 1002,
+      "drone": 2,
+      "contact_x_m": 9.6674,
+      "control": {
+        "outcome": "collision",
+        "first": "drone_1_2",
+        "sections": {
+          "4": {
+            "center_z_m": 1.0344,
+            "segment_vz_m_s": 0.7776
+          },
+          "6": {
+            "center_z_m": 1.1303,
+            "segment_vz_m_s": 0.3934
+          },
+          "8": null
+        }
+      },
+      "peer": {
+        "outcome": "collision",
+        "first": "stage_Plane",
+        "sections": {
+          "4": {
+            "center_z_m": 1.0167,
+            "segment_vz_m_s": -0.5055
+          },
+          "6": {
+            "center_z_m": 0.768,
+            "segment_vz_m_s": -1.6247
+          },
+          "8": {
+            "center_z_m": 0.445,
+            "segment_vz_m_s": -1.8916
+          }
+        }
+      },
+      "baseline": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 1.4683,
+            "segment_vz_m_s": 1.1381
+          },
+          "6": {
+            "center_z_m": 1.5431,
+            "segment_vz_m_s": 0.1881
+          },
+          "8": {
+            "center_z_m": 1.52,
+            "segment_vz_m_s": -0.363
+          }
+        }
+      }
+    },
+    {
+      "seed": 1012,
+      "drone": 2,
+      "contact_x_m": 9.876,
+      "control": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 0.973,
+            "segment_vz_m_s": 0.4207
+          },
+          "6": {
+            "center_z_m": 0.9795,
+            "segment_vz_m_s": -0.2875
+          },
+          "8": {
+            "center_z_m": 0.9122,
+            "segment_vz_m_s": -0.596
+          }
+        }
+      },
+      "peer": {
+        "outcome": "collision",
+        "first": "stage_Plane",
+        "sections": {
+          "4": {
+            "center_z_m": 0.8382,
+            "segment_vz_m_s": -0.3059
+          },
+          "6": {
+            "center_z_m": 0.7142,
+            "segment_vz_m_s": -0.7382
+          },
+          "8": {
+            "center_z_m": 0.4931,
+            "segment_vz_m_s": -1.4971
+          }
+        }
+      },
+      "baseline": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 1.1238,
+            "segment_vz_m_s": 0.7599
+          },
+          "6": {
+            "center_z_m": 1.1553,
+            "segment_vz_m_s": -0.1828
+          },
+          "8": {
+            "center_z_m": 1.046,
+            "segment_vz_m_s": -0.5499
+          }
+        }
+      }
+    },
+    {
+      "seed": 1029,
+      "drone": 2,
+      "contact_x_m": 9.1921,
+      "control": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 1.4171,
+            "segment_vz_m_s": -0.3195
+          },
+          "6": {
+            "center_z_m": 1.3292,
+            "segment_vz_m_s": -0.7936
+          },
+          "8": {
+            "center_z_m": 1.175,
+            "segment_vz_m_s": -1.1747
+          }
+        }
+      },
+      "peer": {
+        "outcome": "collision",
+        "first": "stage_Plane",
+        "sections": {
+          "4": {
+            "center_z_m": 1.1582,
+            "segment_vz_m_s": -1.4539
+          },
+          "6": {
+            "center_z_m": 0.8278,
+            "segment_vz_m_s": -1.8557
+          },
+          "8": {
+            "center_z_m": 0.3928,
+            "segment_vz_m_s": -2.0365
+          }
+        }
+      },
+      "baseline": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 2.0705,
+            "segment_vz_m_s": 0.198
+          },
+          "6": {
+            "center_z_m": 1.9843,
+            "segment_vz_m_s": -0.9452
+          },
+          "8": {
+            "center_z_m": 1.7348,
+            "segment_vz_m_s": -1.8936
+          }
+        }
+      }
+    },
+    {
+      "seed": 1031,
+      "drone": 2,
+      "contact_x_m": 10.0572,
+      "control": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 1.5798,
+            "segment_vz_m_s": 0.537
+          },
+          "6": {
+            "center_z_m": 1.6112,
+            "segment_vz_m_s": -0.2901
+          },
+          "8": {
+            "center_z_m": 1.5102,
+            "segment_vz_m_s": -0.9366
+          }
+        }
+      },
+      "peer": {
+        "outcome": "collision",
+        "first": "stage_Plane",
+        "sections": {
+          "4": {
+            "center_z_m": 1.2738,
+            "segment_vz_m_s": -0.8809
+          },
+          "6": {
+            "center_z_m": 1.0097,
+            "segment_vz_m_s": -1.3508
+          },
+          "8": {
+            "center_z_m": 0.665,
+            "segment_vz_m_s": -1.9171
+          }
+        }
+      },
+      "baseline": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 1.6562,
+            "segment_vz_m_s": -0.2151
+          },
+          "6": {
+            "center_z_m": 1.4919,
+            "segment_vz_m_s": -1.4628
+          },
+          "8": {
+            "center_z_m": 1.1543,
+            "segment_vz_m_s": -1.7633
+          }
+        }
+      }
+    },
+    {
+      "seed": 1076,
+      "drone": 1,
+      "contact_x_m": 10.0602,
+      "control": {
+        "outcome": "success",
+        "first": "",
+        "sections": {
+          "4": {
+            "center_z_m": 2.2615,
+            "segment_vz_m_s": 0.201
+          },
+          "6": {
+            "center_z_m": 2.1999,
+            "segment_vz_m_s": -1.1085
+          },
+          "8": {
+            "center_z_m": 2.0101,
+            "segment_vz_m_s": -0.3703
+          }
+        }
+      },
+      "peer": {
+        "outcome": "collision",
+        "first": "stage_Plane",
+        "sections": {
+          "4": {
+            "center_z_m": 1.6314,
+            "segment_vz_m_s": -2.3409
+          },
+          "6": {
+            "center_z_m": 1.1265,
+            "segment_vz_m_s": -2.8159
+          },
+          "8": {
+            "center_z_m": 0.5453,
+            "segment_vz_m_s": -3.4645
+          }
+        }
+      },
+      "baseline": {
+        "outcome": "collision",
+        "first": "drone_1_3",
+        "sections": {
+          "4": {
+            "center_z_m": 3.0512,
+            "segment_vz_m_s": 1.0909
+          },
+          "6": null,
+          "8": null
+        }
+      }
+    }
+  ]
+}
