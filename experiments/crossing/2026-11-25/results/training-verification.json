@@ -1,0 +1,198 @@
+{
+  "protocol_sha256": "f692b4190ea49aa4f681af9e709ac4a4359c500b6ca07fc1cbb54ef15468f150",
+  "initialization_sha256": "24e0d5675c4e9ca576b5d9f5d085598975967ae61ccb29fc2a3bd91c6fac2f36",
+  "arms": {
+    "control": {
+      "rollouts": 543,
+      "restart": {
+        "step": 2764800,
+        "initial_reset_stats": {
+          "accepted_teams": 48,
+          "rejected_teams": 3,
+          "min_accepted_m": 0.23242442669441024
+        },
+        "sha256": "32e4fced98b19b13334c46e4226df794b8c201c38061c4457887520194026899",
+        "discarded_tail": 202752,
+        "continuation_seed": 42,
+        "mode": "cold_resume_fresh_episodes_and_rng"
+      },
+      "checkpoints": [
+        {
+          "agent_steps": 0,
+          "sha256": "9479bf10912374accbadd53a04e408b08be48fd35813ed52e29c5d9c6eee07ec",
+          "gradient_epochs": 0,
+          "adam_updates_per_parameter": 0,
+          "optimizer_parameter_groups_with_state": 0,
+          "elapsed_seconds": 0.135,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 0
+        },
+        {
+          "agent_steps": 1013760,
+          "sha256": "e2a138c22850a70d3d5e795892e1717a2247cd0960eacf7a84530ddb4049bae2",
+          "gradient_epochs": 550,
+          "adam_updates_per_parameter": 13200,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 938.634,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        },
+        {
+          "agent_steps": 5013504,
+          "sha256": "a567f276621ca0f59084da5429ca4c9cfde219de82458560922a748922ae390e",
+          "gradient_epochs": 2720,
+          "adam_updates_per_parameter": 65280,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 4739.601,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        },
+        {
+          "agent_steps": 10008576,
+          "sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+          "gradient_epochs": 5430,
+          "adam_updates_per_parameter": 130320,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 9503.332,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        }
+      ],
+      "tensorboard_and_team_events": {
+        "native_success_samples": 543,
+        "raw_reward_samples": 543,
+        "team_events": 58124,
+        "successful_teams": 52568
+      },
+      "starts_and_peer_terminations": {
+        "accepted_teams": 58220,
+        "rejected_teams": 2642,
+        "peer_terminals": 0,
+        "min_accepted_m": 0.2000499082736544,
+        "terminate": false,
+        "initial_reset_teams": 96,
+        "matched_team_events": 58124,
+        "peer_pair_counts": {},
+        "control_peer_events_meaning": "Counts enabled peer terminations only; in-flight contacts require paired evaluation."
+      },
+      "final_parity": {
+        "files": {
+          "PPO_10008576.zip": {
+            "archive_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+            "members_sha256": {
+              "policy.pth": "c71b1a8cc5a151223805002cbab3ce1af2057ba4ea8995d77d74d7c797e73c22",
+              "policy.optimizer.pth": "8ebb33563e1eb29913808c99759d5f73d5cadf73bf89f568c64f505a5b3765d7"
+            }
+          },
+          "official_final_1.zip": {
+            "archive_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+            "members_sha256": {
+              "policy.pth": "c71b1a8cc5a151223805002cbab3ce1af2057ba4ea8995d77d74d7c797e73c22",
+              "policy.optimizer.pth": "8ebb33563e1eb29913808c99759d5f73d5cadf73bf89f568c64f505a5b3765d7"
+            }
+          }
+        },
+        "policy_and_optimizer_identical": true,
+        "entire_archives_identical": true
+      }
+    },
+    "peer": {
+      "rollouts": 543,
+      "restart": {
+        "step": 2304000,
+        "initial_reset_stats": {
+          "accepted_teams": 48,
+          "rejected_teams": 3,
+          "min_accepted_m": 0.23242442669441024
+        },
+        "sha256": "a7f578acd07b77c77827a32b1d89ad2540149010855597f2fbb405393103c200",
+        "discarded_tail": 442368,
+        "continuation_seed": 42,
+        "mode": "cold_resume_fresh_episodes_and_rng"
+      },
+      "checkpoints": [
+        {
+          "agent_steps": 0,
+          "sha256": "5b78f586ae8b0244a661d50edecc46e9f33392732329588b6d78178c162d8836",
+          "gradient_epochs": 0,
+          "adam_updates_per_parameter": 0,
+          "optimizer_parameter_groups_with_state": 0,
+          "elapsed_seconds": 0.148,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 0
+        },
+        {
+          "agent_steps": 1013760,
+          "sha256": "80b0ab0375f03543f8668ef4de444e3be9d223c6cde87310660b18b2ce6f3967",
+          "gradient_epochs": 550,
+          "adam_updates_per_parameter": 13200,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 962.301,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        },
+        {
+          "agent_steps": 5013504,
+          "sha256": "344cc4dac729e2102b16be5a51795cb77721132aea86c2c2a418c6d32e4c509d",
+          "gradient_epochs": 2720,
+          "adam_updates_per_parameter": 65280,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 4833.823,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        },
+        {
+          "agent_steps": 10008576,
+          "sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85",
+          "gradient_epochs": 5430,
+          "adam_updates_per_parameter": 130320,
+          "optimizer_parameter_groups_with_state": 33,
+          "elapsed_seconds": 9553.019,
+          "adam_parameters": 33,
+          "finite_adam_moment_pairs": 33
+        }
+      ],
+      "tensorboard_and_team_events": {
+        "native_success_samples": 543,
+        "raw_reward_samples": 543,
+        "team_events": 57853,
+        "successful_teams": 48535
+      },
+      "starts_and_peer_terminations": {
+        "accepted_teams": 57949,
+        "rejected_teams": 2620,
+        "peer_terminals": 3971,
+        "min_accepted_m": 0.20000199080867512,
+        "terminate": true,
+        "initial_reset_teams": 96,
+        "matched_team_events": 57853,
+        "peer_pair_counts": {
+          "1-2": 1254,
+          "1-3": 1388,
+          "2-3": 1329
+        },
+        "control_peer_events_meaning": "Counts enabled peer terminations only; in-flight contacts require paired evaluation."
+      },
+      "final_parity": {
+        "files": {
+          "PPO_10008576.zip": {
+            "archive_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85",
+            "members_sha256": {
+              "policy.pth": "210d5fafb61ea1846b1c5167169f7446d3da99f0c83dfcb9cca695a6231a84a1",
+              "policy.optimizer.pth": "6096496fae8448d3bc7f572a391fa90dc517577a335aeb0b9134605c06c58821"
+            }
+          },
+          "official_final_1.zip": {
+            "archive_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85",
+            "members_sha256": {
+              "policy.pth": "210d5fafb61ea1846b1c5167169f7446d3da99f0c83dfcb9cca695a6231a84a1",
+              "policy.optimizer.pth": "6096496fae8448d3bc7f572a391fa90dc517577a335aeb0b9134605c06c58821"
+            }
+          }
+        },
+        "policy_and_optimizer_identical": true,
+        "entire_archives_identical": true
+      }
+    }
+  }
+}

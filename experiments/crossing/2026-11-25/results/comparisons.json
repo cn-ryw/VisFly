@@ -1,0 +1,718 @@
+{
+  "notes": {
+    "unit": "按种子配对的一次完整三机回合。先计算全队列统计，再从观察到的转移中选取病例。",
+    "effects": "原始事件差为右侧减左侧。有利指严格通过增加，或首次接触对象包含邻机的回合减少。同一子步并列首次接触保留全部对象。",
+    "tests": "各项 p 值为对不一致配对的双侧精确 McNemar 检验，无多重比较校正。开发集用于选模，留出集检验冻结权重。",
+    "clearance": "间距为三对飞机全程动力学子步扫掠最小中心距，单位为米。共同成功的配对单列，与首碰事件分别统计。",
+    "cases": "按两侧实际结果及首次碰撞对象类别分层。双方均成功时再按间距变化方向分层。各层取最接近本层间距变化中位数的种子，并列取最小种子。"
+  },
+  "comparisons": {
+    "development/control_1013760__peer_1013760": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 65,
+        "right_events": 34,
+        "right_minus_left_events": -31,
+        "right_minus_left_pp": -31.0,
+        "favorable": 17,
+        "unfavorable": 48,
+        "both_favorable": 17,
+        "both_unfavorable": 18,
+        "favorable_net_pp": -31.0,
+        "mcnemar_exact_two_sided_p": 0.00015210657584807544
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 13,
+        "right_events": 6,
+        "right_minus_left_events": -7,
+        "right_minus_left_pp": -7.0,
+        "favorable": 12,
+        "unfavorable": 5,
+        "both_favorable": 82,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 7.0,
+        "mcnemar_exact_two_sided_p": 0.143463134765625
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 17,
+        "right_larger": 6,
+        "right_smaller": 10,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.45111313991988766,
+        "right_median_minimum_m": 0.4249913056343392,
+        "paired_mean_delta_m": -0.02571621367259051,
+        "paired_median_delta_m": -0.04458468748769334,
+        "paired_min_delta_m": -0.6631414428363822,
+        "paired_max_delta_m": 0.560578342595157
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 5
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 7
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/stage",
+          "teams": 10
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 45
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 17
+        }
+      ],
+      "split": "development",
+      "purposes": [
+        "same_training_steps"
+      ],
+      "left_cohort": "evaluation/development/control/steps_1013760",
+      "right_cohort": "evaluation/development/peer/steps_1013760",
+      "left_checkpoint_sha256": "e2a138c22850a70d3d5e795892e1717a2247cd0960eacf7a84530ddb4049bae2",
+      "right_checkpoint_sha256": "80b0ab0375f03543f8668ef4de444e3be9d223c6cde87310660b18b2ce6f3967"
+    },
+    "development/control_5013504__peer_5013504": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 65,
+        "right_events": 76,
+        "right_minus_left_events": 11,
+        "right_minus_left_pp": 11.0,
+        "favorable": 24,
+        "unfavorable": 13,
+        "both_favorable": 52,
+        "both_unfavorable": 11,
+        "favorable_net_pp": 11.0,
+        "mcnemar_exact_two_sided_p": 0.09887174959294498
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 17,
+        "right_events": 4,
+        "right_minus_left_events": -13,
+        "right_minus_left_pp": -13.0,
+        "favorable": 15,
+        "unfavorable": 2,
+        "both_favorable": 81,
+        "both_unfavorable": 2,
+        "favorable_net_pp": 13.0,
+        "mcnemar_exact_two_sided_p": 0.002349853515625
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 52,
+        "right_larger": 37,
+        "right_smaller": 14,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.3972738263251719,
+        "right_median_minimum_m": 0.5082330345295015,
+        "paired_mean_delta_m": 0.15507310054992346,
+        "paired_median_delta_m": 0.09211958820430655,
+        "paired_min_delta_m": -0.35106445059345553,
+        "paired_max_delta_m": 0.665807128467629
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 12
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/stage",
+          "teams": 5
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 12
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 12
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 52
+        }
+      ],
+      "split": "development",
+      "purposes": [
+        "same_training_steps"
+      ],
+      "left_cohort": "evaluation/development/control/steps_5013504",
+      "right_cohort": "evaluation/development/peer/steps_5013504",
+      "left_checkpoint_sha256": "a567f276621ca0f59084da5429ca4c9cfde219de82458560922a748922ae390e",
+      "right_checkpoint_sha256": "344cc4dac729e2102b16be5a51795cb77721132aea86c2c2a418c6d32e4c509d"
+    },
+    "development/baseline_10008576__control_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 94,
+        "right_events": 77,
+        "right_minus_left_events": -17,
+        "right_minus_left_pp": -17.0,
+        "favorable": 5,
+        "unfavorable": 22,
+        "both_favorable": 72,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -17.0,
+        "mcnemar_exact_two_sided_p": 0.0015137195587158203
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 6,
+        "right_events": 11,
+        "right_minus_left_events": 5,
+        "right_minus_left_pp": 5.0,
+        "favorable": 5,
+        "unfavorable": 10,
+        "both_favorable": 84,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -5.0,
+        "mcnemar_exact_two_sided_p": 0.3017578125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 72,
+        "right_larger": 27,
+        "right_smaller": 43,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.5261032301145159,
+        "right_median_minimum_m": 0.5017645307867293,
+        "paired_mean_delta_m": -0.05054218689005393,
+        "paired_median_delta_m": -0.04590542047923754,
+        "paired_min_delta_m": -0.6660654240861963,
+        "paired_max_delta_m": 0.77568227676819
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 11
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 72
+        }
+      ],
+      "split": "development",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/development/baseline/steps_10008576",
+      "right_cohort": "evaluation/development/control/steps_10008576",
+      "left_checkpoint_sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303",
+      "right_checkpoint_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123"
+    },
+    "development/baseline_10008576__peer_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 94,
+        "right_events": 83,
+        "right_minus_left_events": -11,
+        "right_minus_left_pp": -11.0,
+        "favorable": 3,
+        "unfavorable": 14,
+        "both_favorable": 80,
+        "both_unfavorable": 3,
+        "favorable_net_pp": -11.0,
+        "mcnemar_exact_two_sided_p": 0.012725830078125
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 6,
+        "right_events": 12,
+        "right_minus_left_events": 6,
+        "right_minus_left_pp": 6.0,
+        "favorable": 4,
+        "unfavorable": 10,
+        "both_favorable": 84,
+        "both_unfavorable": 2,
+        "favorable_net_pp": -6.0,
+        "mcnemar_exact_two_sided_p": 0.1795654296875
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 80,
+        "right_larger": 39,
+        "right_smaller": 39,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.5153917461072428,
+        "right_median_minimum_m": 0.5252835517043646,
+        "paired_mean_delta_m": -0.011063574930884452,
+        "paired_median_delta_m": 0.0,
+        "paired_min_delta_m": -0.9071635982591987,
+        "paired_max_delta_m": 0.5354322913353103
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 80
+        }
+      ],
+      "split": "development",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/development/baseline/steps_10008576",
+      "right_cohort": "evaluation/development/peer/steps_10008576",
+      "left_checkpoint_sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303",
+      "right_checkpoint_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85"
+    },
+    "development/control_10008576__peer_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 77,
+        "right_events": 83,
+        "right_minus_left_events": 6,
+        "right_minus_left_pp": 6.0,
+        "favorable": 20,
+        "unfavorable": 14,
+        "both_favorable": 63,
+        "both_unfavorable": 3,
+        "favorable_net_pp": 6.0,
+        "mcnemar_exact_two_sided_p": 0.39152830513194203
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 11,
+        "right_events": 12,
+        "right_minus_left_events": 1,
+        "right_minus_left_pp": 1.0,
+        "favorable": 10,
+        "unfavorable": 11,
+        "both_favorable": 78,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 63,
+        "right_larger": 37,
+        "right_smaller": 26,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.4187888179994945,
+        "right_median_minimum_m": 0.4542936993351946,
+        "paired_mean_delta_m": 0.03805256432332727,
+        "paired_median_delta_m": 0.03262330100006752,
+        "paired_min_delta_m": -0.6230343887275855,
+        "paired_max_delta_m": 0.7537081427045358
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 9
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 10
+        },
+        {
+          "left": "collision/wall",
+          "right": "success",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 63
+        }
+      ],
+      "split": "development",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/development/control/steps_10008576",
+      "right_cohort": "evaluation/development/peer/steps_10008576",
+      "left_checkpoint_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+      "right_checkpoint_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85"
+    },
+    "holdout/baseline_10008576__control_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 94,
+        "right_events": 84,
+        "right_minus_left_events": -10,
+        "right_minus_left_pp": -10.0,
+        "favorable": 6,
+        "unfavorable": 16,
+        "both_favorable": 78,
+        "both_unfavorable": 0,
+        "favorable_net_pp": -10.0,
+        "mcnemar_exact_two_sided_p": 0.052478790283203125
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 6,
+        "right_events": 7,
+        "right_minus_left_events": 1,
+        "right_minus_left_pp": 1.0,
+        "favorable": 6,
+        "unfavorable": 7,
+        "both_favorable": 87,
+        "both_unfavorable": 0,
+        "favorable_net_pp": -1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 78,
+        "right_larger": 27,
+        "right_smaller": 50,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.5722844564200444,
+        "right_median_minimum_m": 0.4422482300947737,
+        "paired_mean_delta_m": -0.05105333913836018,
+        "paired_median_delta_m": -0.03369127100317712,
+        "paired_min_delta_m": -0.5115734511245655,
+        "paired_max_delta_m": 0.7954413871507747
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 78
+        }
+      ],
+      "split": "holdout",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/holdout/baseline/steps_10008576",
+      "right_cohort": "evaluation/holdout/control/steps_10008576",
+      "left_checkpoint_sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303",
+      "right_checkpoint_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123"
+    },
+    "holdout/baseline_10008576__peer_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 94,
+        "right_events": 87,
+        "right_minus_left_events": -7,
+        "right_minus_left_pp": -7.0,
+        "favorable": 5,
+        "unfavorable": 12,
+        "both_favorable": 82,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -7.0,
+        "mcnemar_exact_two_sided_p": 0.143463134765625
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 6,
+        "right_events": 3,
+        "right_minus_left_events": -3,
+        "right_minus_left_pp": -3.0,
+        "favorable": 6,
+        "unfavorable": 3,
+        "both_favorable": 91,
+        "both_unfavorable": 0,
+        "favorable_net_pp": 3.0,
+        "mcnemar_exact_two_sided_p": 0.5078125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 82,
+        "right_larger": 46,
+        "right_smaller": 36,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.5722844564200444,
+        "right_median_minimum_m": 0.5439088114068713,
+        "paired_mean_delta_m": -0.005148681980144115,
+        "paired_median_delta_m": 0.013022775920898205,
+        "paired_min_delta_m": -0.7437996669680029,
+        "paired_max_delta_m": 0.5897445041615104
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 82
+        }
+      ],
+      "split": "holdout",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/holdout/baseline/steps_10008576",
+      "right_cohort": "evaluation/holdout/peer/steps_10008576",
+      "left_checkpoint_sha256": "de70686061a7dab39c830a8b72dbf6bf1355eca57c8e2b60006abf35090aa303",
+      "right_checkpoint_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85"
+    },
+    "holdout/control_10008576__peer_10008576": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 84,
+        "right_events": 87,
+        "right_minus_left_events": 3,
+        "right_minus_left_pp": 3.0,
+        "favorable": 14,
+        "unfavorable": 11,
+        "both_favorable": 73,
+        "both_unfavorable": 2,
+        "favorable_net_pp": 3.0,
+        "mcnemar_exact_two_sided_p": 0.6900379657745361
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 7,
+        "right_events": 3,
+        "right_minus_left_events": -4,
+        "right_minus_left_pp": -4.0,
+        "favorable": 6,
+        "unfavorable": 2,
+        "both_favorable": 91,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 4.0,
+        "mcnemar_exact_two_sided_p": 0.2890625
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 73,
+        "right_larger": 44,
+        "right_smaller": 29,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.43983769108047077,
+        "right_median_minimum_m": 0.5831223599912068,
+        "paired_mean_delta_m": 0.06301498578573266,
+        "paired_median_delta_m": 0.043173074760934904,
+        "paired_min_delta_m": -0.5817315887396578,
+        "paired_max_delta_m": 0.5273570547229064
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "collision/wall",
+          "right": "success",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 73
+        }
+      ],
+      "split": "holdout",
+      "purposes": [
+        "same_training_steps",
+        "final_weights",
+        "development_selected_weights"
+      ],
+      "left_cohort": "evaluation/holdout/control/steps_10008576",
+      "right_cohort": "evaluation/holdout/peer/steps_10008576",
+      "left_checkpoint_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+      "right_checkpoint_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85"
+    }
+  }
+}

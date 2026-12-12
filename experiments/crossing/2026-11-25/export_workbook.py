@@ -74,6 +74,12 @@ def panel_rows(run, spec, best, cohorts):
                     round(seconds, 3)])] = s["strict_successes"]
     n_old = ref["old_heldout_seeds"][1] - ref["old_heldout_seeds"][0] + 1
     row([f"11 月 23–24 日历史留出集为 {ref['old_heldout_strict']}/{n_old} 严格通过，使用旧起点和种子 {ref['old_heldout_seeds'][0]}–{ref['old_heldout_seeds'][1]}。上表的历史末权重在本轮统一起点重新评估。"], merge=True)
+    row(["地面首碰  |  按团队计数，同一子步多机触地只计一次。执行通过但已触地的回合，严格验收记为碰撞。"], "A1", 30, True)
+    row(["评估集", "训练组", "智能体交互", "首次接触含地面", "其中执行通过"], "A4", 35)
+    for (split, arm, step), cohort in cohorts.items():
+        hits = [record for record in cohort.records.values() if "stage_Plane" in record["first_objects"]]
+        row([SPLIT[split], ARM[arm], step, len(hits),
+             sum(record["execution_outcome"] == "success" for record in hits)])
     row(["训练期间的起点验收与机间终止"], "A1", 30, True)
     row(["训练组", "智能体交互", "已接受队形数", "已丢弃候选队形数", "最小起点间距（cm）", "机间终止次数"], "A4", 35)
     for arm in ARMS:

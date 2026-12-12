@@ -1,0 +1,85 @@
+{
+  "split": "development",
+  "seed": 1018,
+  "agent_steps": 10008576,
+  "selection_rule": "从开发集依次查找下列情形，取首个非空类别中的最小种子。",
+  "selection_priority": [
+    "对照首次机间接触、机间终止组通过",
+    "对照通过、机间终止组首次机间接触",
+    "其他仅一组通过",
+    "至少一组首次机间接触",
+    "其余回合"
+  ],
+  "paired_strict_success": {
+    "both": 63,
+    "control_only": 14,
+    "peer_only": 20,
+    "neither": 3
+  },
+  "arms": {
+    "control": {
+      "checkpoint_sha256": "fee286bfd26b0b72c794a82e79bbac8954e23457709861f2ded7fd6f55601123",
+      "row": {
+        "seed": 1018,
+        "control_steps": 31,
+        "execution_outcome": "collision",
+        "strict_outcome": "collision",
+        "first_objects": "drone_1_3",
+        "first_groups": "drone",
+        "peer_first": 1,
+        "common_peer_stop": 1,
+        "first_control_step": 31,
+        "first_substep": 2,
+        "initial_min_peer_m": 0.4035834164007914,
+        "min_peer_center_m": 0.1951715560775144,
+        "min_wall_surface_clearance_m": 3.4389595577770176,
+        "first_observation_sha256": "ed46e0a84142218f68b9275bd174f4404dbdf978dc007bd6c4478e4c33bed06a",
+        "trajectory_sha256": "9f5169ca376185c182f526d8a9af7118005e9a006f003d1538a3960566d35a44"
+      },
+      "first_contact": {
+        "step": 31,
+        "sample": 242,
+        "objects": [
+          "drone_1_3"
+        ],
+        "drones": [
+          1,
+          3
+        ],
+        "details": [
+          {
+            "object": "drone_1_3",
+            "drones": [
+              1,
+              3
+            ]
+          }
+        ],
+        "substep": 2
+      },
+      "source": "evaluation/development/control/steps_10008576/seed_1018.npz"
+    },
+    "peer": {
+      "checkpoint_sha256": "a3e0325853de26d09d73d17024884cd9632d8b93cf3c33f441f3274a03073f85",
+      "row": {
+        "seed": 1018,
+        "control_steps": 59,
+        "execution_outcome": "success",
+        "strict_outcome": "success",
+        "first_objects": "",
+        "first_groups": "",
+        "peer_first": 0,
+        "common_peer_stop": 0,
+        "first_control_step": null,
+        "first_substep": null,
+        "initial_min_peer_m": 0.4035834164007914,
+        "min_peer_center_m": 0.2676492399752174,
+        "min_wall_surface_clearance_m": 0.03568060835332304,
+        "first_observation_sha256": "ed46e0a84142218f68b9275bd174f4404dbdf978dc007bd6c4478e4c33bed06a",
+        "trajectory_sha256": "36bdb60b38a1178eec6d19d1265b6785ddad4716c773f274f581deb68879113a"
+      },
+      "first_contact": null,
+      "source": "evaluation/development/peer/steps_10008576/seed_1018.npz"
+    }
+  }
+}

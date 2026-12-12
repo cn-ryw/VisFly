@@ -221,7 +221,7 @@ def comparison_figure(run, spec, best, cohorts, output):
         if arm == "baseline":
             return "历史末权重"
         if best[arm] == final or step == final:
-            return ARM[arm] + "·末"
+            return ARM[arm] + "末权重"
         return ARM[arm] + f"·择优\n{million(step)} 百万"
     xs = np.arange(len(hold))
     for i, (arm, step, s) in enumerate(hold):
@@ -232,8 +232,8 @@ def comparison_figure(run, spec, best, cohorts, output):
         peer_pct = 100*s["peer_first"]/s["episodes"]
         heldax.bar(i+.16, peer_pct, width=.31, color="white", edgecolor=COLOR[arm], hatch="///")
         heldax.text(i+.16, peer_pct+1.5, str(s["peer_first"]), ha="center", fontsize=9)
-        heldax.text(i-.16, max(2, pct-8), str(s["strict_successes"]), color="white" if pct >= 12 else COLOR[arm],
-                    ha="center", fontsize=9, weight="medium")
+        heldax.text(i-.16, hi+1.6, str(s["strict_successes"]), color="#27343c",
+                    ha="center", va="bottom", fontsize=10, weight="bold")
     heldax.set_xticks(xs, [label(arm, step) for arm, step, _ in hold], fontsize=8.5)
     minimum = {split: 100*min(c.summary["minimum_start_m"] for (name, _, _), c in cohorts.items() if name == split)
                for split in SPLIT}

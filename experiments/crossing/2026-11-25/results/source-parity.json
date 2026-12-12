@@ -1,0 +1,18 @@
+{
+  "author_revision": "7b0a4534b57051fd9b00ab4e561496f9abaacab1",
+  "official_files_sha256": {
+    "examples/crossing/rl.py": "ec1ca3b457a7587319ec0a482b0246380b028268f0261f3921e6deda3e13174d",
+    "envs/MultiNavigationEnv.py": "cbf3100dc61fb9a0361329ad4a3c77c366b7b7d9ad1308fda0d91d141970ca25",
+    "envs/multiDroneGymEnv.py": "ff03419ef75825f831f82de1d8076e167c130e1bb9bd6668ad83c4db4819311d",
+    "envs/droneEnv.py": "d64b274d4539b4adeaa6de67234285d15c8f720cda52315fa8819b65b93ac92a",
+    "utils/algorithms/ppo.py": "0fa343a9b7b72687fe0d0bc44037482df176b61ac5184e296d664a5bac95fffa",
+    "utils/policies/extractors.py": "9dfc7df3757de88fc79426985dfbd6e59ed8a0ae69343dc177d1386c5ee2a94b"
+  },
+  "training_adapter_ast_changes_after_boundary_fix": [
+    "PeerEpisode._set_contacts"
+  ],
+  "mechanical_interpretation": "Control does not install the integrator callback that invokes _set_contacts. Both arms share identical reset, reward and official PPO entry points.",
+  "official_runtime_manifest": "/home/ruan/research/VisFly-local-setup-20261113/paper-crossing-20261123/setup/frozen-runtime.json",
+  "historical_renderer_revision": "3f89600c942a4dee1866a589acd6e59741952a9f",
+  "historical_assets_revision": "134192bd343b618764e4497abb00e2dfd23a0b81"
+}
