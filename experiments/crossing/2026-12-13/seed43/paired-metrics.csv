@@ -1,0 +1,17 @@
+comparison,metric,paired_teams,left_events,right_events,right_minus_left_events,right_minus_left_pp,favorable,unfavorable,both_favorable,both_unfavorable,favorable_net_pp,mcnemar_exact_two_sided_p
+development/control_1013760__peer_1013760,strict_success,100,23,78,55,55.0,58,3,20,19,55.0,3.2857397358476703e-14
+development/control_1013760__peer_1013760,first_peer_contact,100,23,21,-2,-2.0,17,15,62,6,2.0,0.860050065908581
+development/control_5013504__peer_5013504,strict_success,100,86,49,-37,-37.0,9,46,40,5,-37.0,4.336383137015787e-07
+development/control_5013504__peer_5013504,first_peer_contact,100,11,6,-5,-5.0,9,4,85,2,5.0,0.266845703125
+development/baseline_10008576__control_10008576,strict_success,100,94,88,-6,-6.0,4,10,84,2,-6.0,0.1795654296875
+development/baseline_10008576__control_10008576,first_peer_contact,100,6,11,5,5.0,4,9,85,2,-5.0,0.266845703125
+development/baseline_10008576__peer_10008576,strict_success,100,94,83,-11,-11.0,5,16,78,1,-11.0,0.02660369873046875
+development/baseline_10008576__peer_10008576,first_peer_contact,100,6,7,1,1.0,5,6,88,1,-1.0,1.0
+development/control_10008576__peer_10008576,strict_success,100,88,83,-5,-5.0,9,14,74,3,-5.0,0.4048728942871094
+development/control_10008576__peer_10008576,first_peer_contact,100,11,7,-4,-4.0,10,6,83,1,4.0,0.454498291015625
+holdout/baseline_10008576__control_10008576,strict_success,100,95,89,-6,-6.0,4,10,85,1,-6.0,0.1795654296875
+holdout/baseline_10008576__control_10008576,first_peer_contact,100,5,9,4,4.0,4,8,87,1,-4.0,0.3876953125
+holdout/baseline_10008576__peer_10008576,strict_success,100,95,82,-13,-13.0,4,17,78,1,-13.0,0.007197380065917969
+holdout/baseline_10008576__peer_10008576,first_peer_contact,100,5,8,3,3.0,4,7,88,1,-3.0,0.548828125
+holdout/control_10008576__peer_10008576,strict_success,100,89,82,-7,-7.0,8,15,74,3,-7.0,0.21003961563110352
+holdout/control_10008576__peer_10008576,first_peer_contact,100,9,8,-1,-1.0,8,7,84,1,1.0,1.0

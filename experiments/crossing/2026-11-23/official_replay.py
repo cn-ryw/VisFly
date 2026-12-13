@@ -17,6 +17,7 @@ def main():
     parser.add_argument("run",type=Path)
     parser.add_argument("cohort",type=Path)
     parser.add_argument("--prefix",default="official-final")
+    parser.add_argument("--camera-xy", nargs=2, type=float)
     args=parser.parse_args()
     run,cohort=args.run.resolve(),args.cohort.resolve()
     rl=load_example(run)
@@ -30,6 +31,8 @@ def main():
         xyz=states[:,:,:3]
         lo,hi=xyz.min(axis=(0,1)),xyz.max(axis=(0,1))
         eye=[float((lo[0]+hi[0])/2),float((lo[1]+hi[1])/2),7.5]
+        if args.camera_xy:
+            eye[:2] = args.camera_xy
         elevation=np.maximum(eye[2]-xyz[:,:,2],.1)
         span=max(float(np.max(abs(xyz[:,:,0]-eye[0])/elevation)),
                  float(np.max(abs(xyz[:,:,1]-eye[1])/elevation))*960/540)

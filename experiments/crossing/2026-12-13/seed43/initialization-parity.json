@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "control": {
+      "archive_sha256": "24554b4832f12c7c583dd22c867bf1d5de8a4ccf9a9c5a624bf7108c9047cdc7",
+      "members_sha256": {
+        "policy.pth": "ff4e56fc6ec674358e1d33c4a3a6a2167793c42640b53e0dab4ee1fe29bedca0",
+        "policy.optimizer.pth": "77cd9900bf36092d2dbb88cf8746cffed5621ebd7123bb0d0f0d0e11fe27d4d8"
+      },
+      "observations": {
+        "state": {
+          "shape": [
+            72,
+            13
+          ],
+          "sha256": "4a9ce7bb6154d091174a599256b0b690576fb104a284378103cbc230a688bce5",
+          "dtype": "float32"
+        },
+        "depth": {
+          "shape": [
+            72,
+            1,
+            64,
+            64
+          ],
+          "sha256": "f1df1fb1c355af83bbac3dc546ff73399df6cd2fd34aa66273950a8ac804eb30",
+          "dtype": "float32"
+        },
+        "target": {
+          "shape": [
+            72,
+            3
+          ],
+          "sha256": "2f784a3a1a19288631cad0e14dd1b844cadb57866738eeb09ad4c776872064c8",
+          "dtype": "float32"
+        },
+        "swarm": {
+          "shape": [
+            72,
+            2,
+            13
+          ],
+          "sha256": "9d7983a441c61deec94e4cb2773b07e38910fbf3d47659d61baea3103a25a761",
+          "dtype": "float32"
+        }
+      },
+      "tensor_count": 73,
+      "optimizer_state_entries": 0,
+      "min_initial_team_m": 0.20604653638264012
+    },
+    "peer": {
+      "archive_sha256": "b1c9cbab29d09c3e87bc2a1dd14124b8adba7df34bfc84f65215bdab7a706d0f",
+      "members_sha256": {
+        "policy.pth": "ff4e56fc6ec674358e1d33c4a3a6a2167793c42640b53e0dab4ee1fe29bedca0",
+        "policy.optimizer.pth": "77cd9900bf36092d2dbb88cf8746cffed5621ebd7123bb0d0f0d0e11fe27d4d8"
+      },
+      "observations": {
+        "state": {
+          "shape": [
+            72,
+            13
+          ],
+          "sha256": "4a9ce7bb6154d091174a599256b0b690576fb104a284378103cbc230a688bce5",
+          "dtype": "float32"
+        },
+        "depth": {
+          "shape": [
+            72,
+            1,
+            64,
+            64
+          ],
+          "sha256": "f1df1fb1c355af83bbac3dc546ff73399df6cd2fd34aa66273950a8ac804eb30",
+          "dtype": "float32"
+        },
+        "target": {
+          "shape": [
+            72,
+            3
+          ],
+          "sha256": "2f784a3a1a19288631cad0e14dd1b844cadb57866738eeb09ad4c776872064c8",
+          "dtype": "float32"
+        },
+        "swarm": {
+          "shape": [
+            72,
+            2,
+            13
+          ],
+          "sha256": "9d7983a441c61deec94e4cb2773b07e38910fbf3d47659d61baea3103a25a761",
+          "dtype": "float32"
+        }
+      },
+      "tensor_count": 73,
+      "optimizer_state_entries": 0,
+      "min_initial_team_m": 0.20604653638264012
+    }
+  },
+  "policy_tensors_identical": true,
+  "optimizer_member_identical": true,
+  "initial_observations_identical": true,
+  "effective_training_config_identical": true,
+  "source": "Deserialized both archived PPO_0.zip files on CPU."
+}

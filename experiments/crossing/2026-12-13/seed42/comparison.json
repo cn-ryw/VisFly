@@ -1,0 +1,1010 @@
+{
+  "holdout": [
+    62000,
+    62099
+  ],
+  "pairs": {
+    "continuous42": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 89,
+        "right_events": 58,
+        "right_minus_left_events": -31,
+        "right_minus_left_pp": -31.0,
+        "favorable": 6,
+        "unfavorable": 37,
+        "both_favorable": 52,
+        "both_unfavorable": 5,
+        "favorable_net_pp": -31.0,
+        "mcnemar_exact_two_sided_p": 1.636124125070637e-06
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 11,
+        "right_events": 12,
+        "right_minus_left_events": 1,
+        "right_minus_left_pp": 1.0,
+        "favorable": 9,
+        "unfavorable": 10,
+        "both_favorable": 79,
+        "both_unfavorable": 2,
+        "favorable_net_pp": -1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 52,
+        "right_larger": 35,
+        "right_smaller": 16,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.4444823505480273,
+        "right_median_minimum_m": 0.6162097041543542,
+        "paired_mean_delta_m": 0.14596697749652315,
+        "paired_median_delta_m": 0.05828086888517928,
+        "paired_min_delta_m": -0.4946326378703768,
+        "paired_max_delta_m": 1.2681075777543187
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 27
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 52
+        }
+      ]
+    },
+    "resumed42": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 71,
+        "right_events": 82,
+        "right_minus_left_events": 11,
+        "right_minus_left_pp": 11.0,
+        "favorable": 22,
+        "unfavorable": 11,
+        "both_favorable": 60,
+        "both_unfavorable": 7,
+        "favorable_net_pp": 11.0,
+        "mcnemar_exact_two_sided_p": 0.08014331245794892
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 12,
+        "right_events": 5,
+        "right_minus_left_events": -7,
+        "right_minus_left_pp": -7.0,
+        "favorable": 11,
+        "unfavorable": 4,
+        "both_favorable": 84,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 7.0,
+        "mcnemar_exact_two_sided_p": 0.11846923828125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 60,
+        "right_larger": 44,
+        "right_smaller": 16,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.4903511670609021,
+        "right_median_minimum_m": 0.6406345029776785,
+        "paired_mean_delta_m": 0.13207034440434748,
+        "paired_median_delta_m": 0.13097713830798074,
+        "paired_min_delta_m": -0.6437386717401439,
+        "paired_max_delta_m": 0.7705071112775097
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 8
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 13
+        },
+        {
+          "left": "collision/wall",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/wall",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/wall",
+          "right": "success",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 60
+        }
+      ]
+    },
+    "continuous43": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 89,
+        "right_events": 90,
+        "right_minus_left_events": 1,
+        "right_minus_left_pp": 1.0,
+        "favorable": 10,
+        "unfavorable": 9,
+        "both_favorable": 80,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 7,
+        "right_events": 2,
+        "right_minus_left_events": -5,
+        "right_minus_left_pp": -5.0,
+        "favorable": 7,
+        "unfavorable": 2,
+        "both_favorable": 91,
+        "both_unfavorable": 0,
+        "favorable_net_pp": 5.0,
+        "mcnemar_exact_two_sided_p": 0.1796875
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 80,
+        "right_larger": 41,
+        "right_smaller": 38,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.4844496290287702,
+        "right_median_minimum_m": 0.5546407337312752,
+        "paired_mean_delta_m": -0.007583597535474593,
+        "paired_median_delta_m": 0.0013145898225747077,
+        "paired_min_delta_m": -0.7584043980359453,
+        "paired_max_delta_m": 0.6379630867185194
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/wall",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 80
+        }
+      ]
+    },
+    "baseline_to_continuous42_control": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 89,
+        "right_minus_left_events": -3,
+        "right_minus_left_pp": -3.0,
+        "favorable": 6,
+        "unfavorable": 9,
+        "both_favorable": 83,
+        "both_unfavorable": 2,
+        "favorable_net_pp": -3.0,
+        "mcnemar_exact_two_sided_p": 0.60723876953125
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 11,
+        "right_minus_left_events": 3,
+        "right_minus_left_pp": 3.0,
+        "favorable": 6,
+        "unfavorable": 9,
+        "both_favorable": 83,
+        "both_unfavorable": 2,
+        "favorable_net_pp": -3.0,
+        "mcnemar_exact_two_sided_p": 0.60723876953125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 83,
+        "right_larger": 34,
+        "right_smaller": 46,
+        "equal_within_1e_12_m": 3,
+        "left_median_minimum_m": 0.5357720494117832,
+        "right_median_minimum_m": 0.4400160344643488,
+        "paired_mean_delta_m": -0.06813301984210385,
+        "paired_median_delta_m": -0.03345277793779372,
+        "paired_min_delta_m": -1.161234465938663,
+        "paired_max_delta_m": 0.8070242477112798
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 9
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 83
+        }
+      ]
+    },
+    "baseline_to_continuous42_peer": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 58,
+        "right_minus_left_events": -34,
+        "right_minus_left_pp": -34.0,
+        "favorable": 5,
+        "unfavorable": 39,
+        "both_favorable": 53,
+        "both_unfavorable": 3,
+        "favorable_net_pp": -34.0,
+        "mcnemar_exact_two_sided_p": 1.4051624930289108e-07
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 12,
+        "right_minus_left_events": 4,
+        "right_minus_left_pp": 4.0,
+        "favorable": 7,
+        "unfavorable": 11,
+        "both_favorable": 81,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -4.0,
+        "mcnemar_exact_two_sided_p": 0.480682373046875
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 53,
+        "right_larger": 32,
+        "right_smaller": 20,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.5236708741385605,
+        "right_median_minimum_m": 0.6113128967066775,
+        "paired_mean_delta_m": 0.04797515118321296,
+        "paired_median_delta_m": 0.035215053007107255,
+        "paired_min_delta_m": -0.8658492087590879,
+        "paired_max_delta_m": 0.5232303496939829
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 11
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 28
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 53
+        }
+      ]
+    },
+    "baseline_to_resumed42_control": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 71,
+        "right_minus_left_events": -21,
+        "right_minus_left_pp": -21.0,
+        "favorable": 3,
+        "unfavorable": 24,
+        "both_favorable": 68,
+        "both_unfavorable": 5,
+        "favorable_net_pp": -21.0,
+        "mcnemar_exact_two_sided_p": 4.9233436584472656e-05
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 12,
+        "right_minus_left_events": 4,
+        "right_minus_left_pp": 4.0,
+        "favorable": 5,
+        "unfavorable": 9,
+        "both_favorable": 83,
+        "both_unfavorable": 3,
+        "favorable_net_pp": -4.0,
+        "mcnemar_exact_two_sided_p": 0.4239501953125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 68,
+        "right_larger": 27,
+        "right_smaller": 41,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.5453869892633347,
+        "right_median_minimum_m": 0.5231038012839575,
+        "paired_mean_delta_m": -0.06384863383673345,
+        "paired_median_delta_m": -0.02341972149496352,
+        "paired_min_delta_m": -1.0475815691409063,
+        "paired_max_delta_m": 0.6581533158109105
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 9
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 12
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 68
+        }
+      ]
+    },
+    "baseline_to_resumed42_peer": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 82,
+        "right_minus_left_events": -10,
+        "right_minus_left_pp": -10.0,
+        "favorable": 5,
+        "unfavorable": 15,
+        "both_favorable": 77,
+        "both_unfavorable": 3,
+        "favorable_net_pp": -10.0,
+        "mcnemar_exact_two_sided_p": 0.04138946533203125
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 5,
+        "right_minus_left_events": -3,
+        "right_minus_left_pp": -3.0,
+        "favorable": 8,
+        "unfavorable": 5,
+        "both_favorable": 87,
+        "both_unfavorable": 0,
+        "favorable_net_pp": 3.0,
+        "mcnemar_exact_two_sided_p": 0.5810546875
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 77,
+        "right_larger": 49,
+        "right_smaller": 26,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.5357720494117832,
+        "right_median_minimum_m": 0.6317306802409689,
+        "paired_mean_delta_m": 0.05766247099318671,
+        "paired_median_delta_m": 0.04447375109251406,
+        "paired_min_delta_m": -0.7892601882207155,
+        "paired_max_delta_m": 0.8388384347328004
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 77
+        }
+      ]
+    },
+    "baseline_to_continuous43_control": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 89,
+        "right_minus_left_events": -3,
+        "right_minus_left_pp": -3.0,
+        "favorable": 7,
+        "unfavorable": 10,
+        "both_favorable": 82,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -3.0,
+        "mcnemar_exact_two_sided_p": 0.629058837890625
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 7,
+        "right_minus_left_events": -1,
+        "right_minus_left_pp": -1.0,
+        "favorable": 7,
+        "unfavorable": 6,
+        "both_favorable": 86,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 82,
+        "right_larger": 37,
+        "right_smaller": 44,
+        "equal_within_1e_12_m": 1,
+        "left_median_minimum_m": 0.5395707779088493,
+        "right_median_minimum_m": 0.5030688297522341,
+        "paired_mean_delta_m": -0.0027842047250281055,
+        "paired_median_delta_m": -0.013007340657500477,
+        "paired_min_delta_m": -0.760034647495757,
+        "paired_max_delta_m": 0.8740775567666799
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 6
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 82
+        }
+      ]
+    },
+    "baseline_to_continuous43_peer": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 92,
+        "right_events": 90,
+        "right_minus_left_events": -2,
+        "right_minus_left_pp": -2.0,
+        "favorable": 7,
+        "unfavorable": 9,
+        "both_favorable": 83,
+        "both_unfavorable": 1,
+        "favorable_net_pp": -2.0,
+        "mcnemar_exact_two_sided_p": 0.803619384765625
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 8,
+        "right_events": 2,
+        "right_minus_left_events": -6,
+        "right_minus_left_pp": -6.0,
+        "favorable": 8,
+        "unfavorable": 2,
+        "both_favorable": 90,
+        "both_unfavorable": 0,
+        "favorable_net_pp": 6.0,
+        "mcnemar_exact_two_sided_p": 0.109375
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 83,
+        "right_larger": 39,
+        "right_smaller": 42,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.5357720494117832,
+        "right_median_minimum_m": 0.5468885980003527,
+        "paired_mean_delta_m": -0.007136024746454743,
+        "paired_median_delta_m": -7.96912252853943e-08,
+        "paired_min_delta_m": -0.7293025252562998,
+        "paired_max_delta_m": 0.7903570424199542
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/wall",
+          "teams": 2
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 83
+        }
+      ]
+    },
+    "resumed42_to_continuous42_control": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 71,
+        "right_events": 89,
+        "right_minus_left_events": 18,
+        "right_minus_left_pp": 18.0,
+        "favorable": 25,
+        "unfavorable": 7,
+        "both_favorable": 64,
+        "both_unfavorable": 4,
+        "favorable_net_pp": 18.0,
+        "mcnemar_exact_two_sided_p": 0.0021024015732109547
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 12,
+        "right_events": 11,
+        "right_minus_left_events": -1,
+        "right_minus_left_pp": -1.0,
+        "favorable": 9,
+        "unfavorable": 8,
+        "both_favorable": 80,
+        "both_unfavorable": 3,
+        "favorable_net_pp": 1.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 64,
+        "right_larger": 27,
+        "right_smaller": 37,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.5231038012839575,
+        "right_median_minimum_m": 0.4417075548092966,
+        "paired_mean_delta_m": -0.031695551069814434,
+        "paired_median_delta_m": -0.031183766564874454,
+        "paired_min_delta_m": -0.7440685218785917,
+        "paired_max_delta_m": 0.4922008058285791
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 3
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 9
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 13
+        },
+        {
+          "left": "collision/wall",
+          "right": "success",
+          "teams": 3
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 7
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 64
+        }
+      ]
+    },
+    "continuous42_to_continuous43_control": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 89,
+        "right_events": 89,
+        "right_minus_left_events": 0,
+        "right_minus_left_pp": 0.0,
+        "favorable": 9,
+        "unfavorable": 9,
+        "both_favorable": 80,
+        "both_unfavorable": 2,
+        "favorable_net_pp": 0.0,
+        "mcnemar_exact_two_sided_p": 1.0
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 11,
+        "right_events": 7,
+        "right_minus_left_events": -4,
+        "right_minus_left_pp": -4.0,
+        "favorable": 9,
+        "unfavorable": 5,
+        "both_favorable": 84,
+        "both_unfavorable": 2,
+        "favorable_net_pp": 4.0,
+        "mcnemar_exact_two_sided_p": 0.4239501953125
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 80,
+        "right_larger": 42,
+        "right_smaller": 36,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.4292970287043638,
+        "right_median_minimum_m": 0.5030688297522341,
+        "paired_mean_delta_m": 0.07520774380051921,
+        "paired_median_delta_m": 0.013189920692353252,
+        "paired_min_delta_m": -0.9557727258017773,
+        "paired_max_delta_m": 0.8998805612947356
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 9
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 5
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 80
+        }
+      ]
+    },
+    "resumed42_to_continuous42_peer": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 82,
+        "right_events": 58,
+        "right_minus_left_events": -24,
+        "right_minus_left_pp": -24.0,
+        "favorable": 9,
+        "unfavorable": 33,
+        "both_favorable": 49,
+        "both_unfavorable": 9,
+        "favorable_net_pp": -24.0,
+        "mcnemar_exact_two_sided_p": 0.00027153923429068527
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 5,
+        "right_events": 12,
+        "right_minus_left_events": 7,
+        "right_minus_left_pp": 7.0,
+        "favorable": 3,
+        "unfavorable": 10,
+        "both_favorable": 85,
+        "both_unfavorable": 2,
+        "favorable_net_pp": -7.0,
+        "mcnemar_exact_two_sided_p": 0.09228515625
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 49,
+        "right_larger": 25,
+        "right_smaller": 24,
+        "equal_within_1e_12_m": 0,
+        "left_median_minimum_m": 0.6466223076299327,
+        "right_median_minimum_m": 0.6259442421356088,
+        "paired_mean_delta_m": 0.005743025624480918,
+        "paired_median_delta_m": 0.0012912670642580837,
+        "paired_min_delta_m": -0.5402159806364496,
+        "paired_max_delta_m": 0.5006267382532377
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 2
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/stage",
+          "teams": 3
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 7
+        },
+        {
+          "left": "collision/wall",
+          "right": "collision/stage",
+          "teams": 2
+        },
+        {
+          "left": "collision/wall",
+          "right": "success",
+          "teams": 1
+        },
+        {
+          "left": "success",
+          "right": "collision/drone",
+          "teams": 10
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 23
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 49
+        }
+      ]
+    },
+    "continuous42_to_continuous43_peer": {
+      "strict_success": {
+        "paired_teams": 100,
+        "left_events": 58,
+        "right_events": 90,
+        "right_minus_left_events": 32,
+        "right_minus_left_pp": 32.0,
+        "favorable": 36,
+        "unfavorable": 4,
+        "both_favorable": 54,
+        "both_unfavorable": 6,
+        "favorable_net_pp": 32.0,
+        "mcnemar_exact_two_sided_p": 1.8570244719740003e-07
+      },
+      "first_peer_contact": {
+        "paired_teams": 100,
+        "left_events": 12,
+        "right_events": 2,
+        "right_minus_left_events": -10,
+        "right_minus_left_pp": -10.0,
+        "favorable": 11,
+        "unfavorable": 1,
+        "both_favorable": 87,
+        "both_unfavorable": 1,
+        "favorable_net_pp": 10.0,
+        "mcnemar_exact_two_sided_p": 0.00634765625
+      },
+      "clearance_among_common_successes": {
+        "both_succeeded": 54,
+        "right_larger": 21,
+        "right_smaller": 31,
+        "equal_within_1e_12_m": 2,
+        "left_median_minimum_m": 0.5966070870961547,
+        "right_median_minimum_m": 0.5431635383514755,
+        "paired_mean_delta_m": -0.0694385607069545,
+        "paired_median_delta_m": -0.029872039943625653,
+        "paired_min_delta_m": -0.9468618024618329,
+        "paired_max_delta_m": 0.5067818377377691
+      },
+      "outcome_transitions": [
+        {
+          "left": "collision/drone",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "collision/wall",
+          "teams": 1
+        },
+        {
+          "left": "collision/drone",
+          "right": "success",
+          "teams": 9
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/drone",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/stage",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "collision/wall",
+          "teams": 1
+        },
+        {
+          "left": "collision/stage",
+          "right": "success",
+          "teams": 27
+        },
+        {
+          "left": "success",
+          "right": "collision/stage",
+          "teams": 4
+        },
+        {
+          "left": "success",
+          "right": "success",
+          "teams": 54
+        }
+      ]
+    }
+  },
+  "require_continuous42": false
+}

@@ -18,7 +18,7 @@ def replay(run, arm, cohort, seed):
     with np.load(trajectory, allow_pickle=False) as raw:
         np.testing.assert_array_equal(raw["state"][:, :, :3], xyz[::8])
     success = geom["strict_success"]
-    prefix = f"final-{arm}"
+    prefix = f"final-{arm}-{seed}"
     # Give the existing renderer one chosen seed without editing the evaluation manifest.
     with TemporaryDirectory(dir=run / "figures") as tmp:
         folder = Path(tmp) / cohort.folder.name
@@ -28,7 +28,8 @@ def replay(run, arm, cohort, seed):
                     failure_recording_seed=None if success else seed)
         (folder / "summary.json").write_text(json.dumps(info))
         renderer = Path(__file__).resolve().parents[1] / "2026-11-23" / "official_replay.py"
-        subprocess.run([sys.executable, "-B", renderer, run, folder, "--prefix", prefix], check=True)
+        camera = ["--camera-xy", "6.62", "0.63"] if seed == 1031 else []
+        subprocess.run([sys.executable, "-B", renderer, run, folder, "--prefix", prefix, *camera], check=True)
     meta, = read_json(run / "figures" / f"{prefix}-replays.json")
     assert meta["seed"] == seed and meta["archived_poses"] == geom["control_steps"] + 1
     pixels = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", meta["video"],
@@ -40,10 +41,10 @@ def replay(run, arm, cohort, seed):
     return frames, minimum, geom
 
 
-def make_video(run):
+def make_video(run, seed=None):
     final = read_json(run / "setup/protocol.json")["checkpoints"][-1]
     cohorts = [read_cohort(run / "evaluation/development" / a / f"steps_{final}") for a in ARMS]
-    seed = choose_case(*cohorts)
+    seed = choose_case(*cohorts) if seed is None else seed
     assert len({c.records[seed]["first_observation_sha256"] for c in cohorts}) == 1
     out = run / "figures"
     out.mkdir(exist_ok=True)
@@ -82,6 +83,8 @@ def make_video(run):
                         color = "#007664"
                     elif geom["first_contact"]:
                         hit = geom["first_contact"]["details"][0]
+                        if hit["object"] == "stage_Plane":
+                            state = f"{hit['drones'][0]} 号机触地"
                         if hit["object"].startswith("drone_"):
                             state = "机间碰撞  " + " / ".join(map(str, hit["drones"])) + " 号机"
                 draw.text((x+924, 679), state, font=heading, fill=color, anchor="rm")
@@ -102,4 +105,6 @@ def make_video(run):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
-    make_video(parser.parse_args().run.resolve())
+    parser.add_argument("--seed", type=int)
+    args = parser.parse_args()
+    make_video(args.run.resolve(), args.seed)

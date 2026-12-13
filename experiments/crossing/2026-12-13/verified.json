@@ -1,0 +1,8 @@
+{
+  "episodes": 2800,
+  "cohorts": 28,
+  "matched_starts": 300,
+  "disjoint_from_prior_200": true,
+  "summary_sha256": "6eab4b65a745fbfa1344ca1f9b68e3ba36243b148c57461cf4945f6756a68712",
+  "teams_sha256": "4202aa1ae579a0c2038abc7942f19c53714fc246d8b73ebedf343f3468d9bc76"
+}
